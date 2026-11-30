@@ -1,0 +1,23 @@
+---
+import { render } from "astro:content";
+import { localePath } from "../i18n/locales.ts";
+import { getStaticPathsFor } from "../i18n/static-paths.ts";
+import { LAYOUTS } from "../layouts/index.ts";
+
+export async function getStaticPaths() {
+  return getStaticPathsFor();
+}
+
+const { locale, slug, resolution, entry } = Astro.props;
+
+if (resolution.kind === "fallback") {
+  return Astro.redirect(localePath(resolution.to, slug));
+}
+
+const Layout = LAYOUTS[entry!.data.layout];
+const { Content } = await render(entry!);
+---
+
+<Layout locale={locale} slug={slug} title={entry!.data.title} description={entry!.data.description}>
+  <Content />
+</Layout>

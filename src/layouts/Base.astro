@@ -1,0 +1,97 @@
+---
+import { getCollection } from "astro:content";
+import { DEFAULT_LOCALE, LOCALE_META, localePath, type Locale } from "../i18n/locales.ts";
+import { parseEntryId, translationsOf } from "../i18n/pages.ts";
+import { t } from "../i18n/strings.ts";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  title: string;
+  description: string;
+  layoutName: string;
+}
+
+const { locale, slug, title, description, layoutName } = Astro.props;
+
+const pages = (await getCollection("pages")).map((entry) => parseEntryId(entry.id));
+const translations = translationsOf(pages, slug);
+const absolute = (l: Locale) => new URL(localePath(l, slug), Astro.site).href;
+---
+
+<html lang={LOCALE_META[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {t(locale, "site.name")}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absolute(locale)} />
+    {
+      translations.map((l) => (
+        <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={absolute(l)} />
+      ))
+    }
+    {
+      translations.includes(DEFAULT_LOCALE) && (
+        <link rel="alternate" hreflang="x-default" href={absolute(DEFAULT_LOCALE)} />
+      )
+    }
+  </head>
+  <body data-layout={layoutName}>
+    <header>
+      <a href={import.meta.env.BASE_URL}>{t(locale, "site.name")}</a>
+      <nav>
+        <a href={localePath(locale, "about-us")}>{t(locale, "nav.aboutUs")}</a>
+      </nav>
+      <nav aria-label={t(locale, "language.label")}>
+        <ul>
+          {
+            translations.map((l) => (
+              <li>
+                <a
+                  href={localePath(l, slug)}
+                  lang={LOCALE_META[l].htmlLang}
+                  hreflang={LOCALE_META[l].htmlLang}
+                  aria-current={l === locale ? "page" : undefined}
+                >
+                  {LOCALE_META[l].nativeName}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    max-width: 48rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    line-height: 1.6;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: baseline;
+    margin-bottom: 2rem;
+  }
+  ul {
+    display: flex;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  [aria-current="page"] {
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

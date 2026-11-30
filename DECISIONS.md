@@ -1,0 +1,98 @@
+# Decisions
+
+Architecture decisions for the MGwC marketing site. Newest at the bottom. Change a decision by adding a new entry that supersedes the old one, not by editing history.
+
+---
+
+## 1. Static site on GitHub Pages
+
+**Status:** accepted (2026-11-30)
+
+The site is a marketing site of ~30 pages per language, hosted on GitHub Pages. Pages are pre-rendered to HTML at build time. Per-request server rendering is not needed: pre-rendered HTML gives search engines everything without running JavaScript.
+
+**Anti-goal:** no marketing content (copy, headings, images) may depend on client-side JavaScript to appear.
+
+**Revisit if:** we need personalisation, A/B testing, or server-side auth. That is a hosting change (Vercel, Netlify, etc.), not a framework change.
+
+## 2. Astro as the site framework
+
+**Status:** accepted (2026-11-30)
+
+Astro renders everything to static HTML and ships zero client JS unless a component opts in with a `client:*` directive. Content lives in Markdown with YAML front matter, separate from layout templates.
+
+**Rejected:**
+- **Jekyll:** the i18n plugins don't run in GitHub Pages' safe mode.
+- **Hugo:** best built-in i18n, but no component model. Forms would be vanilla JS or third-party embeds.
+
+## 3. Preact for interactive islands
+
+**Status:** accepted (2026-11-30)
+
+Forms and contact wizards are Preact components (`@astrojs/preact`), hydrated only where used. Preact is about 3KB and uses React's JSX and hooks API, so it's familiar and keeps the bundle small. Marketing content never goes inside an island.
+
+**Trade-off:** some React-only libraries won't work. Acceptable, since the forms are written in-house.
+
+## 4. Content/layout separation via front matter
+
+**Status:** accepted (2026-11-30)
+
+Copy and metadata live in Markdown with YAML front matter under `src/content/<locale>/`. Layout templates live in `src/layouts/`. A page picks its layout with a `layout` front matter key. All locale variants of a page use the same layout key.
+
+The set of layouts is not decided yet. It will come from the page list, which is being worked out separately. Start with a minimal set and add as needed.
+
+## 5. Route-based localization with an implicit default locale
+
+**Status:** accepted (2026-11-30)
+
+One domain, locale in the URL path. English is the default and has no prefix; other locales are prefixed.
+
+| URL | Locale |
+|-----|--------|
+| `/about-us` | English (default) |
+| `/zh/about-us` | Simplified Chinese |
+
+- Launch locales: `en` (default) and Simplified Chinese (not country-specific).
+- Astro config: `defaultLocale: "en"`, `prefixDefaultLocale: false`.
+- URL prefix is `zh`. The HTML `lang` attribute and hreflang value is `zh-Hans`.
+- **Slugs are identical across locales** (`/zh/about-us`, not a translated slug). This keeps the language switcher and the fallback logic trivial.
+- Shared UI strings (nav, buttons, form labels, errors) live in per-locale JSON under `src/i18n/`, with English as the fallback for missing keys.
+- The Chinese font stack needs a Simplified Chinese system-font fallback. Avoid shipping a large CJK webfont.
+
+## 6. Untranslated pages fall back to English by redirect
+
+**Status:** accepted (2026-11-30). Mechanism to be verified by the builder against the installed Astro version.
+
+If `/zh/<slug>` has no Chinese content, it redirects to `/<slug>`. We chose redirect over rewrite so English content never lives at a `/zh/` URL, since duplicate content hurts SEO.
+
+Consequences:
+- The language switcher only links to translations that exist.
+- hreflang alternates and the sitemap only list translations that exist.
+
+## 7. Hosted at rosengren.me/mgwc, with base-aware links
+
+**Status:** accepted (2026-11-30). Expected to change when the site gets its own domain.
+
+Astro config: `site: "https://srosengren.github.io"`, `base: "/MGwC"` (must match the GitHub repo name exactly — GitHub Pages is case-sensitive on the path). All internal links and asset URLs must go through base-aware helpers, never hard-coded absolute paths, so moving to a dedicated domain later is a config-only change (`site`, `base: "/"`).
+
+**To move to a custom domain:** set the domain in GitHub Pages settings, change `site` to the new domain and `base` to `"/"` in `astro.config.mjs`, update `tests/build.test.ts` assertions to match, and add a superseding entry here.
+
+## 8. Deploy with GitHub Actions direct publish
+
+**Status:** accepted (2026-11-30)
+
+A workflow builds with `astro build` on push to `main` and deploys with `actions/upload-pages-artifact` + `actions/deploy-pages`. No `gh-pages` branch.
+
+## 9. Canonical URLs end with a trailing slash
+
+**Status:** accepted (2026-11-30)
+
+Astro config: `trailingSlash: "always"` with the default directory build format. `/about-us/` is built as `about-us/index.html`, which GitHub Pages serves at the slash URL (and redirects the slashless URL to it). Canonical links, hreflang alternates and internal links all use the slash form; the URL examples above omit it for readability.
+
+---
+
+## Open decisions
+
+- **Home page:** `public/index.html` is a "coming soon" placeholder, not localized. Replace it with a real localized home page.
+- **Form backend:** deferred. Islands should isolate submission behind a single function so the backend can be chosen later. Netlify Forms is incompatible with GitHub Pages and is ruled out.
+- **Layout set:** waiting on the page list.
+- **Visual design and styling approach:** not discussed yet.
