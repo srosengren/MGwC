@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import { DEFAULT_LOCALE, LOCALES } from "./locales.ts";
+import { LOCALES, routeParam } from "./locales.ts";
 import { parseEntryId, resolvePage, slugsToGenerate } from "./pages.ts";
 
 export async function getStaticPathsFor() {
@@ -11,7 +11,7 @@ export async function getStaticPathsFor() {
       const resolution = resolvePage(pages, locale, slug);
       const entry = entries.find((e) => e.id === `${locale}/${slug}`);
       return {
-        params: { path: locale === DEFAULT_LOCALE ? slug : `${locale}/${slug}` },
+        params: { path: routeParam(locale, slug) },
         props: { locale, slug, resolution, entry },
       };
     }),

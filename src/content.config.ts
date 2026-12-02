@@ -1,15 +1,15 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { z } from "astro/zod";
-import { LAYOUT_NAMES } from "./layouts/names.ts";
+import { pageSchema } from "./content-schema.ts";
 
 const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    layout: z.enum(LAYOUT_NAMES),
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content",
+    // Astro's default id drops a trailing "/index", which would turn en/index.md into "en".
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
   }),
+  schema: pageSchema,
 });
 
 export const collections = { pages };

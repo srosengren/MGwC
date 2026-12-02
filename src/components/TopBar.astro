@@ -1,0 +1,66 @@
+---
+import { LOCALE_META, localePath, type Locale } from "../i18n/locales.ts";
+import { t, type StringKey } from "../i18n/strings.ts";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  translations: Locale[];
+}
+
+const { locale, slug, translations } = Astro.props;
+const ordered = [...translations].reverse();
+---
+
+<div class="topbar">
+  <div class="container row">
+    <p>{t(locale, "topbar.contact")}</p>
+    <p>
+      <span class="langs">
+        {
+          ordered.map((l) => (
+            <a
+              href={localePath(l, slug)}
+              lang={LOCALE_META[l].htmlLang}
+              hreflang={LOCALE_META[l].htmlLang}
+              aria-current={l === locale ? "page" : undefined}
+            >
+              {t(locale, `topbar.language.${l}` as StringKey)}
+            </a>
+          ))
+        }
+      </span>
+      <span class="reply">{t(locale, "topbar.reply")}</span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .topbar {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-block: 0.6rem;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a + a::before {
+    content: " / ";
+  }
+  [aria-current="page"] {
+    font-weight: 700;
+  }
+  .reply::before {
+    content: " · ";
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+interface Props {
+  title: string;
+  linkLabel: string;
+  linkHref: string;
+  items: { initials: string; tag: string; name: string; quote: string }[];
+}
+
+const { title, linkLabel, linkHref, items } = Astro.props;
+---
+
+<section class="stories">
+  <div class="container">
+    <div class="head">
+      <h2>{title}</h2>
+      <a href={linkHref}>{linkLabel}</a>
+    </div>
+    <div class="cards">
+      {
+        items.map((item) => (
+          <article class="card">
+            <span class="avatar" aria-hidden="true">{item.initials}</span>
+            <div>
+              <p class="tag">{item.tag}</p>
+              <h3>{item.name}</h3>
+              <p class="quote">{item.quote}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .stories {
+    background: var(--color-background);
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  h2 {
+    font-size: clamp(1.4rem, 2vw, 1.75rem);
+    font-weight: 800;
+  }
+  .head a {
+    color: var(--color-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+  }
+  .card {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+  }
+  .avatar {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-secondary);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .tag {
+    color: var(--color-primary);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  h3 {
+    margin-top: 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .quote {
+    margin-top: 0.4rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (min-width: 800px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import { localePath, type Locale } from "../i18n/locales.ts";
+import { t } from "../i18n/strings.ts";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="columns">
+      <div>
+        <p class="title">{t(locale, "site.name")}</p>
+        <p>{t(locale, "footer.tagline")}</p>
+        <p>{t(locale, "footer.tagline2")}</p>
+      </div>
+      <div>
+        <p class="title">{t(locale, "footer.contactTitle")}</p>
+        <p>{t(locale, "footer.whatsapp")}</p>
+        <p>{t(locale, "footer.wechat")}</p>
+        <p>{t(locale, "footer.email")}</p>
+      </div>
+      <div>
+        <p class="title">{t(locale, "footer.helpTitle")}</p>
+        <p><a href={localePath(locale, "services")}>{t(locale, "footer.help1")}</a></p>
+        <p><a href={localePath(locale, "services")}>{t(locale, "footer.help2")}</a></p>
+        <p><a href={localePath(locale, "faq")}>{t(locale, "footer.help3")}</a></p>
+      </div>
+    </div>
+    <p class="legal">{t(locale, "footer.legal")}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-text);
+    color: var(--color-on-primary);
+    padding-block: 3rem 2rem;
+    font-size: 0.85rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 4fr 1.7fr 1.1fr;
+    gap: 2rem;
+  }
+  .columns p {
+    line-height: 1.9;
+    opacity: 0.85;
+  }
+  .title {
+    font-weight: 700;
+    opacity: 1 !important;
+    margin-bottom: 0.25rem;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .legal {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+
+  @media (max-width: 899px) {
+    .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

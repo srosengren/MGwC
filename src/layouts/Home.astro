@@ -1,0 +1,60 @@
+---
+import CtaBanner from "../components/CtaBanner.astro";
+import Hero from "../components/Hero.astro";
+import IntroSplit from "../components/IntroSplit.astro";
+import ServiceCards from "../components/ServiceCards.astro";
+import StatsBand from "../components/StatsBand.astro";
+import StepsRow from "../components/StepsRow.astro";
+import StoryCards from "../components/StoryCards.astro";
+import type { PageData } from "../content-schema.ts";
+import { assetPath, localePath, type Locale } from "../i18n/locales.ts";
+import Base from "./Base.astro";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  title: string;
+  description: string;
+  data: PageData;
+}
+
+const { locale, slug, title, description, data } = Astro.props;
+const home = data.home!;
+const { hero } = home;
+---
+
+<Base locale={locale} slug={slug} title={title} description={description} layoutName="home">
+  <Hero
+    eyebrow={hero.eyebrow}
+    title={hero.title}
+    highlight={hero.highlight}
+    text={hero.text}
+    image={{ src: assetPath(hero.image.src), alt: hero.image.alt }}
+    primaryCta={{ label: hero.primaryCta.label, href: localePath(locale, hero.primaryCta.slug) }}
+    secondaryCta={{ label: hero.secondaryCta.label, href: localePath(locale, hero.secondaryCta.slug) }}
+    badges={hero.badges}
+  />
+  <IntroSplit
+    eyebrow={home.intro.eyebrow}
+    title={home.intro.title}
+    text={home.intro.text}
+    image={{ src: assetPath(home.intro.image.src), alt: home.intro.image.alt }}
+    partners={home.intro.partners}
+    contacts={home.intro.contacts}
+  />
+  <ServiceCards title={home.services.title} subtitle={home.services.subtitle} items={home.services.items} />
+  <StepsRow title={home.steps.title} items={home.steps.items} />
+  <StatsBand items={home.stats.items} />
+  <StoryCards
+    title={home.stories.title}
+    linkLabel={home.stories.linkLabel}
+    linkHref={localePath(locale, "stories")}
+    items={home.stories.items}
+  />
+  <CtaBanner
+    title={home.cta.title}
+    text={home.cta.text}
+    button={{ label: home.cta.button, href: localePath(locale, "index") }}
+    notes={home.cta.notes}
+  />
+</Base>

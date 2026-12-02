@@ -1,8 +1,13 @@
 ---
 import { getCollection } from "astro:content";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import TopBar from "../components/TopBar.astro";
 import { DEFAULT_LOCALE, LOCALE_META, localePath, type Locale } from "../i18n/locales.ts";
 import { parseEntryId, translationsOf } from "../i18n/pages.ts";
 import { t } from "../i18n/strings.ts";
+import "../styles/tokens.css";
+import "../styles/global.css";
 
 interface Props {
   locale: Locale;
@@ -38,60 +43,11 @@ const absolute = (l: Locale) => new URL(localePath(l, slug), Astro.site).href;
     }
   </head>
   <body data-layout={layoutName}>
-    <header>
-      <a href={import.meta.env.BASE_URL}>{t(locale, "site.name")}</a>
-      <nav>
-        <a href={localePath(locale, "about-us")}>{t(locale, "nav.aboutUs")}</a>
-      </nav>
-      <nav aria-label={t(locale, "language.label")}>
-        <ul>
-          {
-            translations.map((l) => (
-              <li>
-                <a
-                  href={localePath(l, slug)}
-                  lang={LOCALE_META[l].htmlLang}
-                  hreflang={LOCALE_META[l].htmlLang}
-                  aria-current={l === locale ? "page" : undefined}
-                >
-                  {LOCALE_META[l].nativeName}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-    </header>
+    <TopBar locale={locale} slug={slug} translations={translations} />
+    <Header locale={locale} slug={slug} translations={translations} />
     <main>
       <slot />
     </main>
+    <Footer locale={locale} />
   </body>
 </html>
-
-<style>
-  body {
-    font-family: system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    max-width: 48rem;
-    margin: 2rem auto;
-    padding: 0 1rem;
-    line-height: 1.6;
-  }
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: baseline;
-    margin-bottom: 2rem;
-  }
-  ul {
-    display: flex;
-    gap: 0.75rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  [aria-current="page"] {
-    font-weight: 700;
-    text-decoration: none;
-  }
-</style>

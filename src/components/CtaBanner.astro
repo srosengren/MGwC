@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  button: { label: string; href: string };
+  notes: string;
+}
+
+const { title, text, button, notes } = Astro.props;
+---
+
+<section class="cta">
+  <div class="container">
+    <h2>{title}</h2>
+    <p class="text">{text}</p>
+    <a class="button" href={button.href}>{button.label}</a>
+    <p class="notes">{notes}</p>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: var(--color-surface);
+    padding-block: clamp(2.5rem, 5vw, 3.75rem);
+    text-align: center;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 800;
+  }
+  .text {
+    margin-top: 0.6rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+  .button {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.85rem 2rem;
+    border-radius: var(--radius-button);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-button);
+  }
+  .notes {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+</style>

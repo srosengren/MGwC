@@ -1,5 +1,6 @@
 ---
 import Base from "./Base.astro";
+import type { PageData } from "../content-schema.ts";
 import type { Locale } from "../i18n/locales.ts";
 
 interface Props {
@@ -7,14 +8,17 @@ interface Props {
   slug: string;
   title: string;
   description: string;
+  data: PageData;
 }
 
 const { locale, slug, title, description } = Astro.props;
 ---
 
 <Base locale={locale} slug={slug} title={title} description={description} layoutName="content">
-  <article>
-    <h1>{title}</h1>
-    <slot />
-  </article>
+  <div class="container container--narrow">
+    <article>
+      <h1>{title}</h1>
+      <slot />
+    </article>
+  </div>
 </Base>

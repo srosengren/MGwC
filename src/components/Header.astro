@@ -1,0 +1,193 @@
+---
+import { LOCALE_META, assetPath, localePath, type Locale } from "../i18n/locales.ts";
+import { t, type StringKey } from "../i18n/strings.ts";
+
+interface Props {
+  locale: Locale;
+  slug: string;
+  translations: Locale[];
+}
+
+const { locale, slug, translations } = Astro.props;
+
+const NAV: { slug: string; label: StringKey }[] = [
+  { slug: "index", label: "nav.home" },
+  { slug: "services", label: "nav.services" },
+  { slug: "treatments", label: "nav.treatments" },
+  { slug: "medical-resources", label: "nav.medicalResources" },
+];
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="logo" href={localePath(locale, "index")}>
+      <img src={assetPath("images/logo.jpg")} alt={t(locale, "site.name")} />
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label={t(locale, "menu.label")} />
+    <label for="nav-toggle" class="menu-button">{t(locale, "menu.label")}</label>
+    <div class="panel">
+      <nav data-nav="main">
+        <ul>
+          {
+            NAV.map((item) => (
+              <li>
+                <a
+                  href={localePath(locale, item.slug)}
+                  aria-current={item.slug === slug ? "page" : undefined}
+                >
+                  {t(locale, item.label)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav class="lang" aria-label={t(locale, "language.label")}>
+        <ul>
+          {
+            translations.map((l) => (
+              <li>
+                <a
+                  href={localePath(l, slug)}
+                  lang={LOCALE_META[l].htmlLang}
+                  hreflang={LOCALE_META[l].htmlLang}
+                  aria-current={l === locale ? "page" : undefined}
+                >
+                  {LOCALE_META[l].shortName}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <a class="cta" href={localePath(locale, "index")}>{t(locale, "cta.assessment")}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    background: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 5.5rem;
+  }
+  .logo img {
+    height: 3.75rem;
+    width: auto;
+  }
+  .panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  nav[data-nav] {
+    margin-left: auto;
+  }
+  ul {
+    display: flex;
+    gap: 2.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    display: inline-block;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a[aria-current="page"] {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  .lang ul {
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    padding: 0.4rem 0.9rem;
+  }
+  .lang li + li::before {
+    content: "·";
+    margin-inline: 0.5rem;
+    color: var(--color-muted);
+  }
+  .lang a {
+    padding: 0;
+    border: 0;
+    font-size: 0.85rem;
+  }
+  .lang a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+  .cta {
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--radius-button);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-button);
+    white-space: nowrap;
+  }
+  .nav-toggle {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .menu-button {
+    display: none;
+    margin-left: auto;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-toggle:focus-visible + .menu-button {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 899px) {
+    .menu-button {
+      display: inline-flex;
+    }
+    .panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem clamp(1rem, 4.5vw, 4rem) 1.5rem;
+      background: var(--color-background);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .nav-toggle:checked ~ .panel {
+      display: flex;
+    }
+    nav[data-nav] {
+      margin-left: 0;
+    }
+    nav[data-nav] ul {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  }
+</style>

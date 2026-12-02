@@ -18,6 +18,12 @@ const Layout = LAYOUTS[entry!.data.layout];
 const { Content } = await render(entry!);
 ---
 
-<Layout locale={locale} slug={slug} title={entry!.data.title} description={entry!.data.description}>
+<Layout
+  locale={locale}
+  slug={slug}
+  title={entry!.data.title}
+  description={entry!.data.description}
+  data={entry!.data}
+>
   <Content />
 </Layout>

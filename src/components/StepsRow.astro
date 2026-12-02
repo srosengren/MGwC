@@ -1,0 +1,76 @@
+---
+interface Props {
+  title: string;
+  items: { title: string; text: string }[];
+}
+
+const { title, items } = Astro.props;
+---
+
+<section class="steps">
+  <div class="container">
+    <h2>{title}</h2>
+    <ol>
+      {
+        items.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .steps {
+    background: var(--color-background);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  h2 {
+    text-align: center;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 800;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.5rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  li {
+    counter-increment: step;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-radius: var(--radius-card);
+    background: var(--color-surface-subtle);
+    text-align: center;
+  }
+  li::before {
+    content: counter(step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  h3 {
+    margin-top: 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  li p {
+    margin-top: 0.4rem;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+</style>
