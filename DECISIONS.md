@@ -113,6 +113,14 @@ Layouts: `home`, `content` (Markdown prose; the front matter `description` is sh
 
 All copy, prices, names, addresses and phone numbers on these pages are mockup content for native review, including the hospitals, doctors and patient stories.
 
+## 12. Design docs and plans are not committed; outcomes go in this file
+
+**Status:** accepted (2026-12-02)
+
+Specs and plans produced while working with Claude (`docs/superpowers/`) are scratch material and are git-ignored, as are `.claude/worktrees/` and other local tool state. Anything from them that should outlive the work is recorded here as a decision. The home page design and plan (palette, block set, override model, mockup-derived content, `README.md` nav) are already captured in Decisions 10 and 11, so nothing else was carried over.
+
+**Home page notes from the dropped design doc:** blocks take props plus a default slot, and a page swaps a block by using a different component in its layout. The text color is `#14263A` (token `--color-text`). White text is used only on `--color-primary` (about 4.7:1 contrast); `secondary` and `accent` carry dark text. Hero is a split layout (text left, photo right). Chinese copy is placeholder text for native review.
+
 ---
 
 ## Open decisions
