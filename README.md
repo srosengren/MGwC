@@ -50,7 +50,7 @@
   - Healthcare in China — how it works · strengths · developments
   - News & research
 
-- **Stories**
+- **Stories** _(nav)_
   - Patient stories — browse by specialty
   - Doctor interviews
   - Partner interviews

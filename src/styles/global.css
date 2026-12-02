@@ -83,6 +83,14 @@ img {
   background: var(--color-surface);
   border-radius: 0 var(--radius-card) var(--radius-card) 0;
 }
+.prose img {
+  width: 100%;
+  margin-top: 1rem;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-photo);
+}
 .prose table {
   width: 100%;
   border-collapse: collapse;

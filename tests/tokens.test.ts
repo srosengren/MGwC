@@ -56,6 +56,7 @@ test("header nav has exactly the README items and no Svenska", () => {
     "/MGwC/services/",
     "/MGwC/treatments/",
     "/MGwC/medical-resources/",
+    "/MGwC/stories/",
   ]);
   assert.doesNotMatch(html, /Svenska/);
 });

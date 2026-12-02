@@ -142,6 +142,18 @@ The resource columns are three cards under "Still deciding? Start here.", each a
 - The video card is a mockup: there are no videos yet. It uses `images/hero.jpg` with a play icon and links to the `stories` page (doctor interviews). The thumbnail links out and nothing is embedded, so it needs no JavaScript and no third-party player. YouTube and Vimeo are blocked in mainland China, so the Chinese locale will need Bilibili, Tencent Video or self-hosting once real videos exist.
 - The old "Success stories" block was dropped to avoid repeating the case-story card. It is an experiment: `StoryCards.astro` is kept so it can be brought back by re-adding `home.stories` to the schema and layout.
 
+## 15. Stories in the main nav; stock photos on Medical Resources and Stories
+
+**Status:** accepted (2026-12-02). Supersedes the nav sentence in Decision 10 and the "no images" assumption in Decision 11.
+
+**Nav:** the main navigation is now Home, Services, Treatments, Medical Resources, Stories (README tags Stories `_(nav)_`). About Us and FAQ stay out of the nav.
+
+**Photos:** Medical Resources and Stories use free stock photos (Pexels licence, no attribution required) in `public/images/stock/`, cropped to 16:9, 800 px wide and under 50 KB each. They are illustrative only: none show the hospitals, doctors or patients named on the pages, so alt text describes the scene and never names a person or hospital. Swap them for real photography when we have it, and never caption a stock photo with a real name.
+
+**How images reach prose pages:** write standard Markdown `![alt](/images/stock/x.jpg)`. `src/plugins/base-images.mjs` (a Sätteri hast plugin, the Astro 7 Markdown processor) prefixes the site base and adds `loading="lazy"`, so images stay base-aware without a layout change. Links in prose are still banned (Decision 11). `.prose img` in `global.css` sets the 16:7 crop.
+
+**Page structure:** Medical Resources now reads Healthcare in China, Hospitals, Doctors, News and research (context first, then names). Stories groups patient stories by treatment type (Cardiology, Oncology, Orthopedics, Dentistry), each with a photo; country moved into the caption. The home "Patients like you" card shows two quotes (`home.resources.story.quotes`, 1 to 2).
+
 ---
 
 ## Open decisions

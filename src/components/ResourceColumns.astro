@@ -10,7 +10,7 @@ interface Base {
 interface Props {
   title: string;
   video: Base & { image: { src: string; alt: string }; caption: string };
-  story: Base & { caption: string };
+  story: Omit<Base, "text"> & { quotes: { tag: string; text: string; caption: string }[] };
   faq: Base & { questions: string[] };
 }
 
@@ -40,8 +40,15 @@ const { title, video, story, faq } = Astro.props;
       <article class="card">
         <p class="eyebrow">{story.eyebrow}</p>
         <h3>{story.title}</h3>
-        <blockquote class="text quote">{story.text}</blockquote>
-        <p class="caption">{story.caption}</p>
+        {
+          story.quotes.map((quote) => (
+            <figure class="quote">
+              <p class="tag">{quote.tag}</p>
+              <blockquote>{quote.text}</blockquote>
+              <figcaption class="caption">{quote.caption}</figcaption>
+            </figure>
+          ))
+        }
         <a class="more" href={story.href}>{story.linkLabel}</a>
       </article>
 
@@ -107,7 +114,6 @@ const { title, video, story, faq } = Astro.props;
     justify-content: center;
     width: 3.5rem;
     height: 3.5rem;
-    padding-left: 0.2rem;
     border-radius: 50%;
     background: var(--color-primary);
     color: var(--color-on-primary);
@@ -131,10 +137,25 @@ const { title, video, story, faq } = Astro.props;
     font-size: 0.9rem;
   }
   .quote {
-    margin-inline: 0;
+    margin: 0.9rem 0 0;
     padding-left: 0.9rem;
     border-left: 3px solid var(--color-accent);
+  }
+  .tag {
+    color: var(--color-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .quote blockquote {
+    margin: 0.3rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
     font-style: italic;
+  }
+  .quote .caption {
+    margin-top: 0.4rem;
   }
   .caption {
     margin-top: 0.6rem;

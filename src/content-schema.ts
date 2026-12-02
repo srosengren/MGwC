@@ -56,7 +56,9 @@ const home = z.object({
   resources: z.object({
     title: z.string(),
     video: resource.extend({ image, caption: z.string() }),
-    story: resource.extend({ caption: z.string() }),
+    story: resource.omit({ text: true }).extend({
+      quotes: z.array(z.object({ tag: z.string(), text: z.string(), caption: z.string() })).min(1).max(2),
+    }),
     faq: resource.extend({ questions: z.array(z.string()).min(2).max(4) }),
   }),
   cta: z.object({ title: z.string(), text: z.string(), button: z.string(), notes: z.string() }),

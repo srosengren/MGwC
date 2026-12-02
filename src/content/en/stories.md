@@ -6,31 +6,39 @@ layout: content
 
 ## Patient stories
 
-Browse by specialty. Names are shortened to protect privacy, and every patient agreed to share their story.
+Grouped by treatment type. Names are shortened to protect privacy, and every patient agreed to share their story.
 
-### Cardiology · Germany
+### Cardiology
+
+![A cardiology team monitors a patient during a cardiac stress test.](/images/stock/cardiology.jpg)
 
 > "From the medical visa letter to the interpreter at the bedside, everything was simply arranged. I could focus on recovering."
 >
-> **Daniel M., cardiac bypass**
+> **Daniel M., Germany · cardiac bypass**
 
-### Oncology · United Kingdom
+### Oncology
+
+![A patient receiving an intravenous drip checks a phone during cancer treatment.](/images/stock/oncology.jpg)
 
 > "An online consultation with a top oncologist gave me clarity within a week, and a treatment plan I could afford."
 >
-> **Sarah K., second opinion**
+> **Sarah K., United Kingdom · second opinion**
 
-### Orthopedics · Sweden
+### Orthopedics
+
+![A therapist points to a taped knee while examining a patient's joint.](/images/stock/orthopedics.jpg)
 
 > "I had waited fourteen months for a knee replacement at home. Eleven days after landing in Shanghai, I was walking with a frame."
 >
-> **Lars P., knee replacement**
+> **Lars P., Sweden · knee replacement**
 
-### Dentistry · Australia
+### Dentistry
+
+![A dentist in a mask and blue gloves examines a patient in a dental chair.](/images/stock/dentistry.jpg)
 
 > "The price list was clear before I booked, and the dentist spoke better English than mine. I was home in nine days."
 >
-> **Megan T., dental implants**
+> **Megan T., Australia · dental implants**
 
 ## Doctor interviews
 

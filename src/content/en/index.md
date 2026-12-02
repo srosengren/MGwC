@@ -81,10 +81,15 @@ home:
       linkLabel: Meet the doctors →
       slug: stories
     story:
-      eyebrow: ORTHOPEDICS · SWEDEN
+      eyebrow: Stories
       title: Patients like you
-      text: "“I had waited fourteen months for a knee replacement at home. Eleven days after landing in Shanghai, I was walking with a frame.”"
-      caption: Lars P., knee replacement
+      quotes:
+        - tag: ORTHOPEDICS · SWEDEN
+          text: "“I had waited fourteen months for a knee replacement at home. Eleven days after landing in Shanghai, I was walking with a frame.”"
+          caption: Lars P., knee replacement
+        - tag: ONCOLOGY · UK
+          text: "“An online consultation with a top oncologist gave me clarity within a week, and a treatment plan I could afford.”"
+          caption: Sarah K., second opinion
       linkLabel: Read patient stories →
       slug: stories
     faq:

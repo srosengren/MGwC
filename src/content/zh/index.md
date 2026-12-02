@@ -81,10 +81,15 @@ home:
       linkLabel: 认识医生 →
       slug: stories
     story:
-      eyebrow: 骨科 · 瑞典
+      eyebrow: 患者故事
       title: 和您一样的患者
-      text: "“我在国内等了十四个月才能做膝关节置换。到上海十一天后，我已经能拄着助行架走路了。”"
-      caption: Lars P.，膝关节置换
+      quotes:
+        - tag: 骨科 · 瑞典
+          text: "“我在国内等了十四个月才能做膝关节置换。到上海十一天后，我已经能拄着助行架走路了。”"
+          caption: Lars P.，膝关节置换
+        - tag: 肿瘤科 · 英国
+          text: "“与顶尖肿瘤专家的在线会诊，让我在一周内得到了明确的答案，还有一个我负担得起的治疗方案。”"
+          caption: Sarah K.，第二诊疗意见
       linkLabel: 阅读患者故事 →
       slug: stories
     faq:

@@ -113,6 +113,13 @@ test("video column has a thumbnail with a play icon and the FAQ column lists rea
   }
 });
 
+test("the story column shows two patient quotes", () => {
+  const section = en.slice(en.indexOf("Still deciding? Start here."), en.indexOf("A Swedish-founded team"));
+  assert.equal((section.match(/<blockquote\b/g) ?? []).length, 2);
+  assert.ok(section.includes("Lars P., knee replacement"));
+  assert.ok(section.includes("Sarah K., second opinion"));
+});
+
 test("the old success stories block is gone from the home page", () => {
   assert.ok(!en.includes("Success stories"));
   assert.ok(!en.includes("Daniel M."));
@@ -130,13 +137,20 @@ function mainNavHrefs(html: string): string[] {
   return [...nav.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
 }
 
-test("home nav has the four README items and no Svenska", () => {
-  assert.deepEqual(mainNavHrefs(en), ["/MGwC/", "/MGwC/services/", "/MGwC/treatments/", "/MGwC/medical-resources/"]);
+test("home nav has the five README items and no Svenska", () => {
+  assert.deepEqual(mainNavHrefs(en), [
+    "/MGwC/",
+    "/MGwC/services/",
+    "/MGwC/treatments/",
+    "/MGwC/medical-resources/",
+    "/MGwC/stories/",
+  ]);
   assert.deepEqual(mainNavHrefs(zh), [
     "/MGwC/zh/",
     "/MGwC/zh/services/",
     "/MGwC/zh/treatments/",
     "/MGwC/zh/medical-resources/",
+    "/MGwC/zh/stories/",
   ]);
   for (const html of [en, zh]) assert.doesNotMatch(html, /Svenska/);
 });

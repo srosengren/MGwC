@@ -39,7 +39,7 @@ function homeData(counts: { steps?: number; stats?: number } = {}) {
     resources: {
       title: "Start here",
       video: { ...resource, image, caption: "c" },
-      story: { ...resource, caption: "c" },
+      story: { ...resource, quotes: [{ tag: "t", text: "q", caption: "c" }] },
       faq: { ...resource, questions: ["q1", "q2"] },
     },
     cta: { title: "T", text: "t", button: "b", notes: "n" },
@@ -88,6 +88,17 @@ test("the FAQ resource accepts 2 to 4 questions", () => {
   data.resources.faq.questions = ["only one"];
   assert.ok(!ok(page("home", data)));
   data.resources.faq.questions = ["a", "b", "c", "d", "e"];
+  assert.ok(!ok(page("home", data)));
+});
+
+test("the story resource accepts 1 or 2 quotes", () => {
+  const quote = { tag: "t", text: "q", caption: "c" };
+  const data = homeData();
+  data.resources.story.quotes = [quote, quote];
+  assert.ok(ok(page("home", data)));
+  data.resources.story.quotes = [];
+  assert.ok(!ok(page("home", data)));
+  data.resources.story.quotes = [quote, quote, quote];
   assert.ok(!ok(page("home", data)));
 });
 
