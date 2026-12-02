@@ -52,11 +52,9 @@ test("intro renders heading, team image and pills", () => {
   }
 });
 
-test("services render three cards", () => {
-  assert.ok(en.includes("What we do"));
-  for (const title of ["Free enquiry", "Online consultation", "Care in China"]) {
-    assert.ok(en.includes(`>${title}</h3>`), title);
-  }
+test("the home page has no services block", () => {
+  assert.ok(!en.includes("Three ways we support you"));
+  assert.ok(!zh.includes("我们以三种方式支持您"));
 });
 
 test("how-it-works renders four phases between the hero and the intro", () => {
@@ -91,19 +89,33 @@ test("stats band shows the three figures", () => {
   }
 });
 
-test("stories render both cards with attribution", () => {
-  for (const text of [
-    "Success stories",
-    "All stories",
-    "Daniel M.",
-    "Sarah K.",
-    ">DM<",
-    ">SK<",
-    "From the medical visa letter to the interpreter at the bedside",
-    "An online consultation with a top oncologist",
+test("resource columns sit between how-it-works and the intro and link to base-aware pages", () => {
+  for (const [html, prefix, headline, intro] of [
+    [en, "/MGwC", "Still deciding? Start here.", "A Swedish-founded team"],
+    [zh, "/MGwC/zh", "还在犹豫？从这里开始。", "一支在中国生活多年的瑞典创立团队"],
   ]) {
-    assert.ok(en.includes(text), text);
+    const at = html.indexOf(headline);
+    assert.ok(at > html.indexOf("</ol>"), "after how-it-works");
+    assert.ok(at < html.indexOf(intro), "before the intro");
+    const section = html.slice(at, html.indexOf(intro));
+    assert.equal((section.match(/<article\b/g) ?? []).length, 3);
+    assert.equal((section.match(new RegExp(`href="${prefix}/stories/"`, "g")) ?? []).length, 3);
+    assert.ok(section.includes(`href="${prefix}/faq/"`));
   }
+});
+
+test("video column has a thumbnail with a play icon and the FAQ column lists real questions", () => {
+  const section = en.slice(en.indexOf("Still deciding? Start here."), en.indexOf("A Swedish-founded team"));
+  assert.ok(section.includes('src="/MGwC/images/hero.jpg"'));
+  assert.ok(section.includes('class="play'));
+  for (const question of ["Do I need a visa?", "How much will treatment cost?", "What happens when I go home?"]) {
+    assert.ok(section.includes(`>${question}</li>`), question);
+  }
+});
+
+test("the old success stories block is gone from the home page", () => {
+  assert.ok(!en.includes("Success stories"));
+  assert.ok(!en.includes("Daniel M."));
 });
 
 test("closing call to action renders", () => {

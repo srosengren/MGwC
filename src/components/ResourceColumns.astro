@@ -1,0 +1,168 @@
+---
+interface Base {
+  eyebrow: string;
+  title: string;
+  text: string;
+  linkLabel: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  video: Base & { image: { src: string; alt: string }; caption: string };
+  story: Base & { caption: string };
+  faq: Base & { questions: string[] };
+}
+
+const { title, video, story, faq } = Astro.props;
+---
+
+<section class="resources">
+  <div class="container">
+    <h2>{title}</h2>
+    <div class="cards">
+      <article class="card">
+        <a class="thumb" href={video.href} tabindex="-1" aria-hidden="true">
+          <img src={video.image.src} alt={video.image.alt} width="372" height="315" loading="lazy" />
+          <span class="play">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+              <path d="M9 6.5v11l9-5.5z"></path>
+            </svg>
+          </span>
+        </a>
+        <p class="eyebrow">{video.eyebrow}</p>
+        <h3>{video.title}</h3>
+        <p class="text">{video.text}</p>
+        <p class="caption">{video.caption}</p>
+        <a class="more" href={video.href}>{video.linkLabel}</a>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">{story.eyebrow}</p>
+        <h3>{story.title}</h3>
+        <blockquote class="text quote">{story.text}</blockquote>
+        <p class="caption">{story.caption}</p>
+        <a class="more" href={story.href}>{story.linkLabel}</a>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">{faq.eyebrow}</p>
+        <h3>{faq.title}</h3>
+        <p class="text">{faq.text}</p>
+        <ul class="questions">
+          {faq.questions.map((question) => <li>{question}</li>)}
+        </ul>
+        <a class="more" href={faq.href}>{faq.linkLabel}</a>
+      </article>
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .resources {
+    background: var(--color-surface-subtle);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+  h2 {
+    text-align: center;
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 800;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2.25rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border-top: 4px solid var(--color-primary);
+    border-radius: var(--radius-card);
+    background: var(--color-background);
+    box-shadow: var(--shadow-card);
+  }
+  .thumb {
+    position: relative;
+    display: block;
+    margin: -0.25rem 0 1.1rem;
+    border-radius: var(--radius-button);
+    overflow: hidden;
+  }
+  .thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+  }
+  .play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding-left: 0.2rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    box-shadow: var(--shadow-photo);
+  }
+  .eyebrow {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  h3 {
+    margin-top: 0.4rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .text {
+    margin-top: 0.6rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+  .quote {
+    margin-inline: 0;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--color-accent);
+    font-style: italic;
+  }
+  .caption {
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .questions {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .questions li {
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .more {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 800px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

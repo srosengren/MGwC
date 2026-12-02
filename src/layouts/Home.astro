@@ -2,10 +2,9 @@
 import CtaBanner from "../components/CtaBanner.astro";
 import Hero from "../components/Hero.astro";
 import IntroSplit from "../components/IntroSplit.astro";
-import ServiceCards from "../components/ServiceCards.astro";
+import ResourceColumns from "../components/ResourceColumns.astro";
 import StatsBand from "../components/StatsBand.astro";
 import StepsRow from "../components/StepsRow.astro";
-import StoryCards from "../components/StoryCards.astro";
 import type { PageData } from "../content-schema.ts";
 import { assetPath, localePath, type Locale } from "../i18n/locales.ts";
 import Base from "./Base.astro";
@@ -35,6 +34,16 @@ const { hero } = home;
     badges={hero.badges}
   />
   <StepsRow title={home.steps.title} items={home.steps.items} />
+  <ResourceColumns
+    title={home.resources.title}
+    video={{
+      ...home.resources.video,
+      image: { src: assetPath(home.resources.video.image.src), alt: home.resources.video.image.alt },
+      href: localePath(locale, home.resources.video.slug),
+    }}
+    story={{ ...home.resources.story, href: localePath(locale, home.resources.story.slug) }}
+    faq={{ ...home.resources.faq, href: localePath(locale, home.resources.faq.slug) }}
+  />
   <IntroSplit
     eyebrow={home.intro.eyebrow}
     title={home.intro.title}
@@ -43,14 +52,7 @@ const { hero } = home;
     partners={home.intro.partners}
     contacts={home.intro.contacts}
   />
-  <ServiceCards title={home.services.title} subtitle={home.services.subtitle} items={home.services.items} />
   <StatsBand items={home.stats.items} />
-  <StoryCards
-    title={home.stories.title}
-    linkLabel={home.stories.linkLabel}
-    linkHref={localePath(locale, "stories")}
-    items={home.stories.items}
-  />
   <CtaBanner
     title={home.cta.title}
     text={home.cta.text}

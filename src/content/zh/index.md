@@ -41,16 +41,6 @@ home:
         - WhatsApp
         - 微信
         - contact@medgatewaychina.com
-  services:
-    title: 我们的服务
-    subtitle: 在治疗前、治疗中和治疗后，我们以三种方式支持您。
-    items:
-      - title: 免费咨询
-        text: 做决定之前，随时向我们咨询。我们会在 24 小时内用您的语言回复。
-      - title: 在线问诊
-        text: 与中国顶尖专家视频问诊——出发前在家即可完成。
-      - title: 在华就医
-        text: 机场接送、翻译、陪同就诊、酒店与行程——全程安排。
   steps:
     title: 服务流程
     items:
@@ -78,6 +68,35 @@ home:
           - 翻译您的病历和出院小结。
           - 提供可交给您当地医生的交接摘要。
           - 我们的服务全部完成后，才结清服务费用。
+  resources:
+    title: 还在犹豫？从这里开始。
+    video:
+      eyebrow: 视频
+      title: 出发前，先看一看
+      text: 见见接诊国际患者的医生，也看看医院里面是什么样子。
+      caption: "陈宇教授，肿瘤内科：“药物是一样的吗？”"
+      image:
+        src: images/hero.jpg
+        alt: 身穿白大褂的医生在电脑屏幕前向面带微笑的患者讲解检查结果。
+      linkLabel: 认识医生 →
+      slug: stories
+    story:
+      eyebrow: 骨科 · 瑞典
+      title: 和您一样的患者
+      text: "“我在国内等了十四个月才能做膝关节置换。到上海十一天后，我已经能拄着助行架走路了。”"
+      caption: Lars P.，膝关节置换
+      linkLabel: 阅读患者故事 →
+      slug: stories
+    faq:
+      eyebrow: 常见问题
+      title: 直接给您答案
+      text: 患者在预订之前最常问的问题。
+      questions:
+        - 我需要签证吗？
+        - 治疗需要多少钱？
+        - 我回国后会怎样？
+      linkLabel: 全部问题 →
+      slug: faq
   stats:
     items:
       - value: 30+
@@ -86,18 +105,6 @@ home:
         label: 2019 年以来服务患者
       - value: 15+
         label: 覆盖专科
-  stories:
-    title: 成功案例
-    linkLabel: 全部案例 →
-    items:
-      - initials: DM
-        tag: 心脏科 · 德国
-        name: Daniel M. — 心脏搭桥手术
-        quote: "“从医疗签证邀请函到床边翻译，一切都安排得很顺利，我只需专心康复。”"
-      - initials: SK
-        tag: 肿瘤科 · 英国
-        name: Sarah K. — 第二诊疗意见
-        quote: "“与顶尖肿瘤专家的在线问诊让我在一周内心里有了底，也得到了我负担得起的治疗方案。”"
   cta:
     title: 不确定从哪里开始？
     text: 告诉我们您的情况——我们会在 24 小时内回复。

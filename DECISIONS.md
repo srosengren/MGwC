@@ -131,6 +131,17 @@ Phrasing rules: no timings (they differ per treatment and we have no data), and 
 
 **Payment (provisional, wording only):** deposit plus flights and hotel before travel; our fee settled in full after services conclude; medical fees go directly to the hospital, never through us. The copy states this, so revise it if the payment model changes.
 
+## 14. Home page: services block removed, "Still deciding?" resource columns added
+
+**Status:** accepted (2026-12-02). Supersedes the block list in Decision 10 and the "Success stories" block on the home page.
+
+The home page no longer has the "What we do" services block (the `services` page covers it), and `ServiceCards` is deleted. The home block order is now: hero, How it works (Decision 13), resource columns, who we are, stats, closing call to action.
+
+The resource columns are three cards under "Still deciding? Start here.", each answering a worry rather than naming a content type: **Video** ("See it before you go"), **Case story** ("Patients like you") and **FAQ** ("Straight answers", with real questions listed). Content lives in `home.resources` as named keys `video`, `story` and `faq`, validated by `src/content-schema.ts`.
+
+- The video card is a mockup: there are no videos yet. It uses `images/hero.jpg` with a play icon and links to the `stories` page (doctor interviews). The thumbnail links out and nothing is embedded, so it needs no JavaScript and no third-party player. YouTube and Vimeo are blocked in mainland China, so the Chinese locale will need Bilibili, Tencent Video or self-hosting once real videos exist.
+- The old "Success stories" block was dropped to avoid repeating the case-story card. It is an experiment: `StoryCards.astro` is kept so it can be brought back by re-adding `home.stories` to the schema and layout.
+
 ---
 
 ## Open decisions

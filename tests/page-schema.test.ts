@@ -9,8 +9,9 @@ function items<T>(n: number, make: (i: number) => T): T[] {
   return Array.from({ length: n }, (_, i) => make(i));
 }
 
-function homeData(counts: { services?: number; steps?: number; stats?: number; stories?: number } = {}) {
-  const { services = 3, steps = 4, stats = 3, stories = 2 } = counts;
+function homeData(counts: { steps?: number; stats?: number } = {}) {
+  const { steps = 4, stats = 3 } = counts;
+  const resource = { eyebrow: "E", title: "T", text: "t", linkLabel: "L", slug: "stories" };
   return {
     hero: {
       eyebrow: "EYEBROW",
@@ -30,20 +31,16 @@ function homeData(counts: { services?: number; steps?: number; stats?: number; s
       partners: { label: "Partners", items: ["A"] },
       contacts: { label: "Contacts", items: ["B"] },
     },
-    services: {
-      title: "What we do",
-      subtitle: "Sub",
-      items: items(services, (i) => ({ title: `S${i}`, text: "t" })),
-    },
     steps: {
       title: "Steps",
       items: items(steps, (i) => ({ phase: `P${i}`, title: `T${i}`, bullets: ["b"] })),
     },
     stats: { items: items(stats, (i) => ({ value: `${i}`, label: "l" })) },
-    stories: {
-      title: "Stories",
-      linkLabel: "All",
-      items: items(stories, (i) => ({ initials: "AB", tag: "TAG", name: `N${i}`, quote: "q" })),
+    resources: {
+      title: "Start here",
+      video: { ...resource, image, caption: "c" },
+      story: { ...resource, caption: "c" },
+      faq: { ...resource, questions: ["q1", "q2"] },
     },
     cta: { title: "T", text: "t", button: "b", notes: "n" },
   };
@@ -76,20 +73,22 @@ test("a step phase accepts at most 3 bullets", () => {
   assert.ok(!ok(page("home", data)));
 });
 
-test("services reject 2 and 4", () => {
-  assert.ok(!ok(page("home", homeData({ services: 2 }))));
-  assert.ok(!ok(page("home", homeData({ services: 4 }))));
-});
-
 test("stats reject 2", () => {
   assert.ok(!ok(page("home", homeData({ stats: 2 }))));
 });
 
-test("stories accept 1 and 2, reject 0 and 3", () => {
-  assert.ok(ok(page("home", homeData({ stories: 1 }))));
-  assert.ok(ok(page("home", homeData({ stories: 2 }))));
-  assert.ok(!ok(page("home", homeData({ stories: 0 }))));
-  assert.ok(!ok(page("home", homeData({ stories: 3 }))));
+test("the video resource needs a thumbnail image with alt text", () => {
+  const data = homeData();
+  data.resources.video.image = { src: "images/hero.jpg", alt: "" };
+  assert.ok(!ok(page("home", data)));
+});
+
+test("the FAQ resource accepts 2 to 4 questions", () => {
+  const data = homeData();
+  data.resources.faq.questions = ["only one"];
+  assert.ok(!ok(page("home", data)));
+  data.resources.faq.questions = ["a", "b", "c", "d", "e"];
+  assert.ok(!ok(page("home", data)));
 });
 
 test("hero highlight must occur in the title", () => {

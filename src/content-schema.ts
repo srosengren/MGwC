@@ -3,7 +3,14 @@ import { LAYOUT_NAMES } from "./layouts/names.ts";
 
 const image = z.object({ src: z.string().min(1), alt: z.string().min(1) });
 const cta = z.object({ label: z.string(), slug: z.string() });
-const card = z.object({ title: z.string(), text: z.string() });
+
+const resource = z.object({
+  eyebrow: z.string(),
+  title: z.string(),
+  text: z.string(),
+  linkLabel: z.string(),
+  slug: z.string(),
+});
 
 const hero = z
   .object({
@@ -31,7 +38,6 @@ const home = z.object({
     partners: z.object({ label: z.string(), items: z.array(z.string()) }),
     contacts: z.object({ label: z.string(), items: z.array(z.string()) }),
   }),
-  services: z.object({ title: z.string(), subtitle: z.string(), items: z.array(card).length(3) }),
   steps: z.object({
     title: z.string(),
     items: z
@@ -47,15 +53,11 @@ const home = z.object({
   stats: z.object({
     items: z.array(z.object({ value: z.string(), label: z.string() })).length(3),
   }),
-  stories: z.object({
+  resources: z.object({
     title: z.string(),
-    linkLabel: z.string(),
-    items: z
-      .array(
-        z.object({ initials: z.string(), tag: z.string(), name: z.string(), quote: z.string() }),
-      )
-      .min(1)
-      .max(2),
+    video: resource.extend({ image, caption: z.string() }),
+    story: resource.extend({ caption: z.string() }),
+    faq: resource.extend({ questions: z.array(z.string()).min(2).max(4) }),
   }),
   cta: z.object({ title: z.string(), text: z.string(), button: z.string(), notes: z.string() }),
 });

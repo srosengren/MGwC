@@ -41,16 +41,6 @@ home:
         - WhatsApp
         - WeChat 微信
         - contact@medgatewaychina.com
-  services:
-    title: What we do
-    subtitle: Three ways we support you — before, during and after your treatment.
-    items:
-      - title: Free enquiry
-        text: Tell us anything before you decide. We reply within 24 hours, in your language.
-      - title: Online consultation
-        text: Video consultations with leading Chinese specialists — from home, before you fly.
-      - title: Care in China
-        text: Airport pickup, interpreters, hospital accompaniment, hotels and travel — arranged end to end.
   steps:
     title: How it works
     items:
@@ -78,6 +68,35 @@ home:
           - Your records and discharge summary, translated.
           - A hand-over summary your own doctor can use.
           - Our fee is settled in full only after our services are complete.
+  resources:
+    title: Still deciding? Start here.
+    video:
+      eyebrow: Video
+      title: See it before you go
+      text: Meet the doctors who treat international patients, and look inside the hospitals.
+      caption: "Prof. Chen Yu, medical oncology: “Are the drugs the same?”"
+      image:
+        src: images/hero.jpg
+        alt: A doctor in a white coat explains results on a computer screen to a smiling patient.
+      linkLabel: Meet the doctors →
+      slug: stories
+    story:
+      eyebrow: ORTHOPEDICS · SWEDEN
+      title: Patients like you
+      text: "“I had waited fourteen months for a knee replacement at home. Eleven days after landing in Shanghai, I was walking with a frame.”"
+      caption: Lars P., knee replacement
+      linkLabel: Read patient stories →
+      slug: stories
+    faq:
+      eyebrow: FAQ
+      title: Straight answers
+      text: The questions patients ask before they book.
+      questions:
+        - Do I need a visa?
+        - How much will treatment cost?
+        - What happens when I go home?
+      linkLabel: All questions →
+      slug: faq
   stats:
     items:
       - value: 30+
@@ -86,18 +105,6 @@ home:
         label: Patients served since 2019
       - value: 15+
         label: Specialties covered
-  stories:
-    title: Success stories
-    linkLabel: All stories →
-    items:
-      - initials: DM
-        tag: CARDIOLOGY · GERMANY
-        name: Daniel M. — Cardiac bypass
-        quote: "“From the medical visa letter to the interpreter at the bedside, everything was simply arranged. I could focus on recovering.”"
-      - initials: SK
-        tag: ONCOLOGY · UNITED KINGDOM
-        name: Sarah K. — Second opinion
-        quote: "“An online consultation with a top oncologist gave me clarity within a week — and a treatment plan I could afford.”"
   cta:
     title: Not sure where to start?
     text: Tell us about your situation — we reply within 24 hours.
