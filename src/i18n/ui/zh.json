@@ -1,5 +1,26 @@
 {
-  "site.name": "MGwC",
+  "site.name": "MedgatewayChina",
   "nav.aboutUs": "关于我们",
-  "language.label": "语言"
+  "nav.home": "首页",
+  "nav.services": "服务",
+  "nav.treatments": "治疗项目",
+  "nav.medicalResources": "医疗资源",
+  "language.label": "语言",
+  "cta.assessment": "免费评估",
+  "menu.label": "菜单",
+  "topbar.contact": "7×24 WhatsApp · 微信 · +86 400 800 0000",
+  "topbar.reply": "回复不超过 24 小时",
+  "topbar.language.en": "English",
+  "topbar.language.zh": "简体中文",
+  "footer.tagline": "立足中国的跨境医疗服务。",
+  "footer.tagline2": "瑞典创立 · 本地网络 · 国际标准",
+  "footer.contactTitle": "联系我们",
+  "footer.whatsapp": "WHATSAPP：+86 400 800 0000",
+  "footer.wechat": "微信：MedgatewayChina",
+  "footer.email": "邮箱：contact@medgatewaychina.com",
+  "footer.helpTitle": "帮助",
+  "footer.help1": "医疗签证与邀请函",
+  "footer.help2": "费用与保险",
+  "footer.help3": "常见问题",
+  "footer.legal": "MedgatewayChina 提供医疗协调服务，并非医疗机构。所有诊断和治疗均由持牌医院完成。京ICP备2026000000号 · 医疗免责声明 · 隐私政策"
 }

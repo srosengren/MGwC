@@ -1,5 +1,26 @@
 {
-  "site.name": "MGwC",
+  "site.name": "MedgatewayChina",
   "nav.aboutUs": "About us",
-  "language.label": "Language"
+  "nav.home": "Home",
+  "nav.services": "Services",
+  "nav.treatments": "Treatments",
+  "nav.medicalResources": "Medical Resources",
+  "language.label": "Language",
+  "cta.assessment": "Get a Free Assessment",
+  "menu.label": "Menu",
+  "topbar.contact": "7×24 WhatsApp · WeChat · +86 400 800 0000",
+  "topbar.reply": "Reply within 24 hours",
+  "topbar.language.en": "English",
+  "topbar.language.zh": "简体中文",
+  "footer.tagline": "Cross-border medical services, based in China.",
+  "footer.tagline2": "Swedish-founded · Local networks · International standards",
+  "footer.contactTitle": "Contact",
+  "footer.whatsapp": "WHATSAPP: +86 400 800 0000",
+  "footer.wechat": "WECHAT: MedgatewayChina",
+  "footer.email": "EMAIL: contact@medgatewaychina.com",
+  "footer.helpTitle": "Help",
+  "footer.help1": "Medical visa & invitation letter",
+  "footer.help2": "Costs & insurance",
+  "footer.help3": "FAQ",
+  "footer.legal": "MedgatewayChina provides medical coordination service, not a medical provider. All diagnosis and treatment are performed by licensed hospitals. 京ICP备2026000000号 · Medical disclaimer · Privacy policy"
 }
