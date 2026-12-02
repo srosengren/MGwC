@@ -52,14 +52,32 @@ home:
       - title: Care in China
         text: Airport pickup, interpreters, hospital accompaniment, hotels and travel — arranged end to end.
   steps:
-    title: Three simple steps
+    title: How it works
     items:
-      - title: Share your information
-        text: Send reports and questions — free, no commitment.
-      - title: We arrange everything
-        text: Hospitals, doctors, visa letter, hotels and transport.
-      - title: Get treated in China
-        text: We stay with you from arrival to follow-up.
+      - phase: Reach out
+        title: Tell us your case
+        bullets:
+          - Send your reports and questions — free, no commitment.
+          - We match you with a suitable hospital and doctor.
+          - You receive a written plan and cost estimate, and you decide.
+      - phase: Get ready
+        title: We handle the paperwork
+        bullets:
+          - Visa invitation letter and appointments confirmed.
+          - A deposit plus flights and hotel are paid before you travel.
+          - Travel guidance, with your medical records translated.
+      - phase: In China
+        title: We're at your side
+        bullets:
+          - Airport pickup and hotel check-in.
+          - An interpreter with you at every appointment.
+          - Medical fees are paid directly to the hospital, never through us.
+      - phase: Back home
+        title: Your care continues at home
+        bullets:
+          - Your records and discharge summary, translated.
+          - A hand-over summary your own doctor can use.
+          - Our fee is settled in full only after our services are complete.
   stats:
     items:
       - value: 30+

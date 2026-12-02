@@ -34,6 +34,7 @@ const { hero } = home;
     secondaryCta={{ label: hero.secondaryCta.label, href: localePath(locale, hero.secondaryCta.slug) }}
     badges={hero.badges}
   />
+  <StepsRow title={home.steps.title} items={home.steps.items} />
   <IntroSplit
     eyebrow={home.intro.eyebrow}
     title={home.intro.title}
@@ -43,7 +44,6 @@ const { hero } = home;
     contacts={home.intro.contacts}
   />
   <ServiceCards title={home.services.title} subtitle={home.services.subtitle} items={home.services.items} />
-  <StepsRow title={home.steps.title} items={home.steps.items} />
   <StatsBand items={home.stats.items} />
   <StoryCards
     title={home.stories.title}

@@ -59,14 +59,25 @@ test("services render three cards", () => {
   }
 });
 
-test("steps render as an ordered list in both locales", () => {
-  assert.ok(en.includes("Three simple steps"));
-  assert.ok(zh.includes("简单三步"));
+test("how-it-works renders four phases between the hero and the intro", () => {
+  assert.ok(en.includes("How it works"));
+  assert.ok(zh.includes("服务流程"));
+  assert.ok(!en.includes("Three simple steps"));
   for (const html of [en, zh]) {
     const lists = [...html.matchAll(/<ol\b[^>]*>([\s\S]*?)<\/ol>/g)];
     assert.equal(lists.length, 1);
-    assert.equal((lists[0][1].match(/<li\b/g) ?? []).length, 3);
+    assert.equal((lists[0][1].match(/<h3\b/g) ?? []).length, 4);
+    const steps = html.indexOf('id="how-it-works"');
+    assert.ok(steps > html.indexOf("<h1"));
+    assert.ok(steps < html.indexOf("</ol>"));
+    const intro = html.indexOf(html === en ? "A Swedish-founded team" : "一支在中国生活多年的瑞典创立团队");
+    assert.ok(intro > html.indexOf("</ol>"));
   }
+});
+
+test("steps state that medical fees go to the hospital, not through us", () => {
+  assert.ok(en.includes("paid directly to the hospital, never through us"));
+  assert.ok(zh.includes("医疗费用直接支付给医院，不经过我们"));
 });
 
 test("stats band shows the three figures", () => {

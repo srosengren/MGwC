@@ -10,7 +10,7 @@ function items<T>(n: number, make: (i: number) => T): T[] {
 }
 
 function homeData(counts: { services?: number; steps?: number; stats?: number; stories?: number } = {}) {
-  const { services = 3, steps = 3, stats = 3, stories = 2 } = counts;
+  const { services = 3, steps = 4, stats = 3, stories = 2 } = counts;
   return {
     hero: {
       eyebrow: "EYEBROW",
@@ -35,7 +35,10 @@ function homeData(counts: { services?: number; steps?: number; stats?: number; s
       subtitle: "Sub",
       items: items(services, (i) => ({ title: `S${i}`, text: "t" })),
     },
-    steps: { title: "Steps", items: items(steps, (i) => ({ title: `T${i}`, text: "t" })) },
+    steps: {
+      title: "Steps",
+      items: items(steps, (i) => ({ phase: `P${i}`, title: `T${i}`, bullets: ["b"] })),
+    },
     stats: { items: items(stats, (i) => ({ value: `${i}`, label: "l" })) },
     stories: {
       title: "Stories",
@@ -61,11 +64,16 @@ test("home layout with complete home data is accepted", () => {
   assert.ok(ok(page("home", homeData())));
 });
 
-test("steps accept 3 and 4 items, reject 2 and 5", () => {
-  assert.ok(ok(page("home", homeData({ steps: 3 }))));
+test("steps require exactly 4 phases", () => {
   assert.ok(ok(page("home", homeData({ steps: 4 }))));
-  assert.ok(!ok(page("home", homeData({ steps: 2 }))));
+  assert.ok(!ok(page("home", homeData({ steps: 3 }))));
   assert.ok(!ok(page("home", homeData({ steps: 5 }))));
+});
+
+test("a step phase accepts at most 3 bullets", () => {
+  const data = homeData();
+  data.steps.items[0].bullets = ["a", "b", "c", "d"];
+  assert.ok(!ok(page("home", data)));
 });
 
 test("services reject 2 and 4", () => {

@@ -121,6 +121,16 @@ Specs and plans produced while working with Claude (`docs/superpowers/`) are scr
 
 **Home page notes from the dropped design doc:** blocks take props plus a default slot, and a page swaps a block by using a different component in its layout. The text color is `#14263A` (token `--color-text`). White text is used only on `--color-primary` (about 4.7:1 contrast); `secondary` and `accent` carry dark text. Hero is a split layout (text left, photo right). Chinese copy is placeholder text for native review.
 
+## 13. Patient journey as a four-phase "How it works" block
+
+**Status:** accepted (2026-12-02)
+
+The home page's "Three simple steps" is replaced by a four-phase patient journey (Reach out, Get ready, In China, Back home), each with a headline and at most 3 short bullets. It sits directly under the hero, before the "who we are" block. Content lives in `home.steps` (exactly 4 items: `phase`, `title`, `bullets`), validated by `src/content-schema.ts`.
+
+Phrasing rules: no timings (they differ per treatment and we have no data), and nothing that promises ongoing follow-up care. "Back home" is anchored on translated records and a hand-over summary a doctor in the patient's home country can use.
+
+**Payment (provisional, wording only):** deposit plus flights and hotel before travel; our fee settled in full after services conclude; medical fees go directly to the hospital, never through us. The copy states this, so revise it if the payment model changes.
+
 ---
 
 ## Open decisions

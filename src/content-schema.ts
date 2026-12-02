@@ -32,7 +32,18 @@ const home = z.object({
     contacts: z.object({ label: z.string(), items: z.array(z.string()) }),
   }),
   services: z.object({ title: z.string(), subtitle: z.string(), items: z.array(card).length(3) }),
-  steps: z.object({ title: z.string(), items: z.array(card).min(3).max(4) }),
+  steps: z.object({
+    title: z.string(),
+    items: z
+      .array(
+        z.object({
+          phase: z.string(),
+          title: z.string(),
+          bullets: z.array(z.string()).min(1).max(3),
+        }),
+      )
+      .length(4),
+  }),
   stats: z.object({
     items: z.array(z.object({ value: z.string(), label: z.string() })).length(3),
   }),

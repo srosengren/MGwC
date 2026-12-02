@@ -1,21 +1,26 @@
 ---
 interface Props {
   title: string;
-  items: { title: string; text: string }[];
+  items: { phase: string; title: string; bullets: string[] }[];
 }
 
 const { title, items } = Astro.props;
 ---
 
-<section class="steps">
+<section class="steps" id="how-it-works">
   <div class="container">
     <h2>{title}</h2>
     <ol>
       {
         items.map((item) => (
           <li>
+            <p class="phase">{item.phase}</p>
             <h3>{item.title}</h3>
-            <p>{item.text}</p>
+            <ul>
+              {item.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
           </li>
         ))
       }
@@ -43,14 +48,17 @@ const { title, items } = Astro.props;
     list-style: none;
     counter-reset: step;
   }
-  li {
+  ol > li {
     counter-increment: step;
     padding: 1.25rem 1.5rem 1.5rem;
     border-radius: var(--radius-card);
     background: var(--color-surface-subtle);
-    text-align: center;
+    border-top: 0.25rem solid var(--color-secondary);
   }
-  li::before {
+  ol > li:last-child {
+    border-top-color: var(--color-accent);
+  }
+  ol > li::before {
     content: counter(step);
     display: inline-flex;
     align-items: center;
@@ -63,14 +71,43 @@ const { title, items } = Astro.props;
     font-size: 0.85rem;
     font-weight: 700;
   }
+  .phase {
+    display: inline-block;
+    margin: 0 0 0 0.6rem;
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
   h3 {
     margin-top: 0.9rem;
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 1.05rem;
+    font-weight: 800;
   }
-  li p {
-    margin-top: 0.4rem;
+  ul {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  ul li {
+    position: relative;
+    padding-left: 1.1rem;
     color: var(--color-muted);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  ul li + li {
+    margin-top: 0.45rem;
+  }
+  ul li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-accent);
   }
 </style>
