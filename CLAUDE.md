@@ -19,4 +19,5 @@ Static, localized marketing site built with Astro (+ Preact for small interactiv
 - A page picks its layout with the `layout` front matter key; add new layouts in `src/layouts/` and register the name in `src/layouts/names.ts`.
 - Marketing copy never goes inside a Preact island; islands are for forms and wizards only.
 - Shared UI strings go in `src/i18n/ui/*.json`; English is the fallback for missing keys.
+- Colors, shadows, radii and fonts come from `var(--...)` tokens in `src/styles/tokens.css`. No hex colors in components or layouts (a test enforces it).
 - Don't commit unless asked.

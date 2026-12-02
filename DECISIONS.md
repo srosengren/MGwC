@@ -88,11 +88,24 @@ A workflow builds with `astro build` on push to `main` and deploys with `actions
 
 Astro config: `trailingSlash: "always"` with the default directory build format. `/about-us/` is built as `about-us/index.html`, which GitHub Pages serves at the slash URL (and redirects the slashless URL to it). Canonical links, hreflang alternates and internal links all use the slash form; the URL examples above omit it for readability.
 
+## 10. Own components with plain scoped CSS and design tokens
+
+**Status:** accepted (2026-11-30)
+
+The visual layer is a small set of our own Astro components in `src/components/` (`TopBar`, `Header`, `Hero`, `IntroSplit`, `ServiceCards`, `StepsRow`, `StatsBand`, `StoryCards`, `CtaBanner`, `Footer`) using plain scoped CSS. Colors, shadows, radii and fonts are CSS custom properties in `src/styles/tokens.css`, with the brand palette `#3B77AD #5B9BD5 #8DBF9F #E3EEF9 #F4F8FB`. Components and layouts contain no hex colors (a test enforces it). The font is the system stack, with Simplified Chinese fallbacks (Decision 5).
+
+The home page is the `home` layout. Its content lives in the `home:` block of `src/content/<locale>/index.md`, validated by `src/content-schema.ts`. The home slug `index` maps to the locale root (`/` and `/zh/`). To override a block later, edit its component or swap it in `src/layouts/Home.astro`.
+
+The main navigation is the "(nav)" items in `README.md`: Home, Services, Treatments, Medical Resources. Pages tagged otherwise there (About Us, Stories, FAQ) are not in the main nav.
+
+**Rejected:**
+- **Tailwind and the AstroWind template:** they bring their own layout, i18n and routing conventions, which conflict with Decisions 4, 5 and 6, and add a build dependency we don't need for ~10 blocks.
+
+**Trade-off:** we maintain the components ourselves. Acceptable at this size.
+
 ---
 
 ## Open decisions
 
-- **Home page:** `public/index.html` is a "coming soon" placeholder, not localized. Replace it with a real localized home page.
 - **Form backend:** deferred. Islands should isolate submission behind a single function so the backend can be chosen later. Netlify Forms is incompatible with GitHub Pages and is ruled out.
 - **Layout set:** waiting on the page list.
-- **Visual design and styling approach:** not discussed yet.
