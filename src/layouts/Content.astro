@@ -16,8 +16,9 @@ const { locale, slug, title, description } = Astro.props;
 
 <Base locale={locale} slug={slug} title={title} description={description} layoutName="content">
   <div class="container container--narrow">
-    <article>
+    <article class="prose">
       <h1>{title}</h1>
+      <p class="lead">{description}</p>
       <slot />
     </article>
   </div>

@@ -103,9 +103,18 @@ The main navigation is the "(nav)" items in `README.md`: Home, Services, Treatme
 
 **Trade-off:** we maintain the components ourselves. Acceptable at this size.
 
+## 11. Page set and layouts for the README structure
+
+**Status:** accepted (2026-12-02)
+
+Only the items the README marks `_(page)_` get their own page. Every other README bullet is a section inside its parent page. The pages are `about-us`, `services`, `treatments`, `treatments/<diagnostics|health-check-ups|surgery|cancer-care|specialist-clinics|traditional-chinese-medicine|clinical-trials>`, `medical-resources`, `stories` and `faq`, in both locales. A test (`tests/content.test.ts`) enforces that both locales have the same slugs and layouts.
+
+Layouts: `home`, `content` (Markdown prose; the front matter `description` is shown as the lead paragraph) and `list` (the `treatments` page: intro prose plus a card per `list.items` entry, validated by `src/content-schema.ts`). Prose pages contain no Markdown links, because those would bypass `localePath()`; links go through layouts or front matter slugs.
+
+All copy, prices, names, addresses and phone numbers on these pages are mockup content for native review, including the hospitals, doctors and patient stories.
+
 ---
 
 ## Open decisions
 
 - **Form backend:** deferred. Islands should isolate submission behind a single function so the backend can be chosen later. Netlify Forms is incompatible with GitHub Pages and is ruled out.
-- **Layout set:** waiting on the page list.

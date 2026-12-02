@@ -42,3 +42,60 @@ img {
   max-width: 52rem;
   padding-block: 3rem;
 }
+
+.prose h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+}
+.prose .lead {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+}
+.prose h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.prose h3 {
+  margin-top: 1.75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose table,
+.prose blockquote {
+  margin-top: 1rem;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4rem;
+}
+.prose li + li {
+  margin-top: 0.35rem;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding: 0.25rem 1.25rem;
+  border-left: 4px solid var(--color-secondary);
+  background: var(--color-surface);
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-background);
+  font-size: 0.95rem;
+}
+.prose th,
+.prose td {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  background: var(--color-surface);
+}

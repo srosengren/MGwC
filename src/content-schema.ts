@@ -49,17 +49,27 @@ const home = z.object({
   cta: z.object({ title: z.string(), text: z.string(), button: z.string(), notes: z.string() }),
 });
 
+const list = z.object({
+  items: z.array(z.object({ title: z.string(), text: z.string(), slug: z.string() })).min(1),
+});
+
 export const pageSchema = z
   .object({
     title: z.string(),
     description: z.string(),
     layout: z.enum(LAYOUT_NAMES),
     home: home.optional(),
+    list: list.optional(),
   })
   .refine((page) => page.layout !== "home" || page.home !== undefined, {
     message: 'layout "home" requires a `home` block in the front matter',
     path: ["home"],
+  })
+  .refine((page) => page.layout !== "list" || page.list !== undefined, {
+    message: 'layout "list" requires a `list` block in the front matter',
+    path: ["list"],
   });
 
 export type PageData = z.infer<typeof pageSchema>;
+export type ListData = z.infer<typeof list>;
 export type HomeData = z.infer<typeof home>;
