@@ -89,7 +89,6 @@ img {
   aspect-ratio: 16 / 7;
   object-fit: cover;
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-photo);
 }
 .prose table {
   width: 100%;

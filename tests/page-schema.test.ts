@@ -120,3 +120,13 @@ test("image alt is required and non-empty", () => {
 test("unknown layout name is rejected", () => {
   assert.ok(!ok(page("nope")));
 });
+
+test('layout "stories" requires a stories block with a quote or Q&A per story', () => {
+  const item = { tag: "t", title: "T", quote: "q" };
+  const block = (items: unknown[]) => ({ stories: { sections: [{ title: "S", items }] } });
+  assert.ok(!ok({ title: "T", description: "d", layout: "stories" }));
+  assert.ok(ok({ title: "T", description: "d", layout: "stories", ...block([item]) }));
+  assert.ok(ok({ title: "T", description: "d", layout: "stories", ...block([{ ...item, quote: undefined, qa: [{ question: "q", answer: "a" }] }]) }));
+  assert.ok(!ok({ title: "T", description: "d", layout: "stories", ...block([{ tag: "t", title: "T" }]) }));
+  assert.ok(!ok({ title: "T", description: "d", layout: "stories", ...block([{ ...item, image: { src: "x.jpg", alt: "" } }]) }));
+});

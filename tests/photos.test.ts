@@ -7,14 +7,16 @@ const pages = {
   stories: { en: "dist/stories/index.html", zh: "dist/zh/stories/index.html" },
 };
 
+const minPhotos = { "medical-resources": 3, stories: 6 };
+
 const imgs = (html: string) => [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
 const attr = (tag: string, name: string) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1] ?? "";
 
 test("photos in Markdown get the site base, alt text, an existing file and a small size", () => {
-  for (const group of Object.values(pages)) {
+  for (const [name, group] of Object.entries(pages)) {
     for (const file of Object.values(group)) {
       const found = imgs(readFileSync(file, "utf8")).filter((tag) => attr(tag, "src").includes("/images/stock/"));
-      assert.ok(found.length >= 3, `${file} has stock photos`);
+      assert.ok(found.length >= minPhotos[name as keyof typeof minPhotos], `${file} has stock photos`);
       for (const tag of found) {
         const src = attr(tag, "src");
         assert.ok(src.startsWith("/MGwC/images/stock/"), `not base-aware: ${src}`);
@@ -36,23 +38,37 @@ test("medical resources opens with healthcare in China, then hospitals, doctors 
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
 });
 
-test("stories groups patient stories by treatment, each with its own photo", () => {
-  for (const [file, treatments] of [
-    [pages.stories.en, ["Cardiology", "Oncology", "Orthopedics", "Dentistry"]],
-    [pages.stories.zh, ["心脏科", "肿瘤科", "骨科", "牙科"]],
-  ] as const) {
+test("stories shows image+story cards: treatments in order, doctors with photos, partners text-only", () => {
+  const cases = [
+    { file: pages.stories.en, treatments: ["Cardiology", "Oncology", "Orthopedics", "Dentistry"], sections: ["Patient stories", "Doctor interviews", "Partner interviews"] },
+    { file: pages.stories.zh, treatments: ["心脏科", "肿瘤科", "骨科", "牙科"], sections: ["患者故事", "医生访谈", "合作伙伴访谈"] },
+  ];
+  for (const { file, treatments, sections } of cases) {
     const html = readFileSync(file, "utf8");
-    const start = html.search(/<h2[^>]*>(Patient stories|患者故事)<\/h2>/);
-    const end = html.search(/<h2[^>]*>(Doctor interviews|医生访谈)<\/h2>/);
-    assert.ok(start > 0 && end > start);
-    const section = html.slice(start, end);
-    let last = -1;
-    for (const treatment of treatments) {
-      const at = section.search(new RegExp(`<h3[^>]*>${treatment}</h3>`));
-      assert.ok(at > last, `${treatment} heading in order`);
-      const next = section.indexOf("<blockquote", at);
-      assert.ok(section.slice(at, next).includes("<img"), `${treatment} has a photo before its story`);
-      last = at;
-    }
+    const bounds = sections.map((h) => html.search(new RegExp(`<h2[^>]*>${h}</h2>`)));
+    assert.ok(bounds.every((i) => i > 0) && bounds[0] < bounds[1] && bounds[1] < bounds[2], `${file} sections in order`);
+    const cards = (chunk: string) => chunk.split(/<li class="story/).slice(1);
+
+    const patients = cards(html.slice(bounds[0], bounds[1]));
+    assert.equal(patients.length, treatments.length);
+    patients.forEach((card, i) => {
+      assert.ok(card.includes(`>${treatments[i]}</p>`), `${treatments[i]} tag in order`);
+      assert.ok(card.indexOf("<img") >= 0 && card.indexOf("<img") < card.indexOf("<blockquote"), `${treatments[i]} photo before story`);
+    });
+
+    const doctors = cards(html.slice(bounds[1], bounds[2]));
+    assert.equal(doctors.length, 2);
+    for (const card of doctors) assert.ok(card.includes("<img") && card.includes("<dl"), "doctor card has a photo and Q&A");
+
+    const partners = cards(html.slice(bounds[2]));
+    assert.equal(partners.length, 2);
+    for (const card of partners) assert.ok(!card.includes("<img"), "partner card is text-only");
   }
+});
+
+test("prose photos carry no drop shadow (home keeps its own)", () => {
+  const css = readFileSync("src/styles/global.css", "utf8");
+  const rule = css.match(/\.prose img\s*\{[^}]*\}/);
+  assert.ok(rule, ".prose img rule exists");
+  assert.doesNotMatch(rule[0], /shadow/);
 });

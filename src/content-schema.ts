@@ -68,6 +68,26 @@ const list = z.object({
   items: z.array(z.object({ title: z.string(), text: z.string(), slug: z.string() })).min(1),
 });
 
+const storyItem = z
+  .object({
+    tag: z.string(),
+    title: z.string(),
+    meta: z.string().optional(),
+    image: image.optional(),
+    quote: z.string().optional(),
+    qa: z.array(z.object({ question: z.string(), answer: z.string() })).min(1).optional(),
+  })
+  .refine((item) => item.quote !== undefined || item.qa !== undefined, {
+    message: "a story needs a `quote` or `qa`",
+    path: ["quote"],
+  });
+
+const stories = z.object({
+  sections: z
+    .array(z.object({ title: z.string(), intro: z.string().optional(), items: z.array(storyItem).min(1) }))
+    .min(1),
+});
+
 export const pageSchema = z
   .object({
     title: z.string(),
@@ -75,6 +95,7 @@ export const pageSchema = z
     layout: z.enum(LAYOUT_NAMES),
     home: home.optional(),
     list: list.optional(),
+    stories: stories.optional(),
   })
   .refine((page) => page.layout !== "home" || page.home !== undefined, {
     message: 'layout "home" requires a `home` block in the front matter',
@@ -83,8 +104,13 @@ export const pageSchema = z
   .refine((page) => page.layout !== "list" || page.list !== undefined, {
     message: 'layout "list" requires a `list` block in the front matter',
     path: ["list"],
+  })
+  .refine((page) => page.layout !== "stories" || page.stories !== undefined, {
+    message: 'layout "stories" requires a `stories` block in the front matter',
+    path: ["stories"],
   });
 
 export type PageData = z.infer<typeof pageSchema>;
 export type ListData = z.infer<typeof list>;
+export type StoriesData = z.infer<typeof stories>;
 export type HomeData = z.infer<typeof home>;

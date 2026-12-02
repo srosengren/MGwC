@@ -154,6 +154,18 @@ The resource columns are three cards under "Still deciding? Start here.", each a
 
 **Page structure:** Medical Resources now reads Healthcare in China, Hospitals, Doctors, News and research (context first, then names). Stories groups patient stories by treatment type (Cardiology, Oncology, Orthopedics, Dentistry), each with a photo; country moved into the caption. The home "Patients like you" card shows two quotes (`home.resources.story.quotes`, 1 to 2).
 
+## 16. Stories page as image + story cards; no shadow on prose photos
+
+**Status:** accepted (2026-12-02). Supersedes the Stories page structure in Decision 15 (photos inside Markdown prose) and the `.prose img` shadow.
+
+**Prose photos are flat:** `.prose img` (Medical Resources) has no drop shadow; it only keeps the 16:7 crop and rounded corners. The shadow stays on the home page.
+
+**Stories is a `stories` layout** (`src/layouts/Stories.astro`, front matter block `stories.sections[].items[]`), not Markdown prose. Each story is one card holding its photo and its text: tag (treatment or specialty), title, optional meta, then a `quote` or a Q&A list (`qa`). A card without `image` is text-only (partner interviews). Marketing copy lives in front matter, as with `list` (Decision 11).
+
+**Layout:** the intro stays in the narrow container, the cards use the full-width container, like Treatments. Below 700 px a card stacks (photo on top). From 700 px the photo sits beside the text and alternates left/right down the page. From 1100 px the cards go two per row and alternate as a checkerboard, so neighbours never repeat a side.
+
+**Photos:** the four treatment photos and two doctor portraits (`doctor-male-portrait.jpg`, `doctor-female-portrait.jpg`, 4:5, 640 px wide) are Pexels stock, illustrative only. The doctor cards are mockup content with placeholder names, so the portraits sit next to those names for now; replace both with real doctors and real portraits before launch, and keep alt text generic until then.
+
 ---
 
 ## Open decisions
