@@ -1,0 +1,23 @@
+:root {
+  --color-primary: #3B77AD;
+  --color-secondary: #5B9BD5;
+  --color-accent: #8DBF9F;
+  --color-surface: #E3EEF9;
+  --color-surface-subtle: #F4F8FB;
+  --color-text: #14263A;
+
+  --color-on-primary: #ffffff;
+  --color-background: #ffffff;
+  --color-muted: #5B6B7B;
+  --color-border: #D5E2EE;
+
+  --shadow-card: 0 4px 18px rgba(20, 38, 58, 0.08);
+  --shadow-photo: 0 14px 36px rgba(20, 38, 58, 0.18);
+  --shadow-button: 0 3px 10px rgba(59, 119, 173, 0.35);
+
+  --radius-card: 0.75rem;
+  --radius-button: 0.4rem;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+}
