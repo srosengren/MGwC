@@ -8,6 +8,7 @@ home:
     title: "我们不是医生，我们是您在中国就医的向导。"
     highlight: "我们是您在中国就医的向导"
     text: "医院预约、专家匹配、医疗签证邀请函、住宿与交通——全部用您的语言为您安排妥当。"
+    background: images/stock/hero-consultation.jpg
     wizard:
       title: 这里适合您吗？
       intro: 两个简单的问题，我们会为您指引方向。

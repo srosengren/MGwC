@@ -4,18 +4,19 @@ interface Props {
   title: string;
   highlight: string;
   text: string;
+  background: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   badges: string[];
 }
 
-const { eyebrow, title, highlight, text, primaryCta, secondaryCta, badges } = Astro.props;
+const { eyebrow, title, highlight, text, background, primaryCta, secondaryCta, badges } = Astro.props;
 const at = title.indexOf(highlight);
 const before = title.slice(0, at);
 const after = title.slice(at + highlight.length);
 ---
 
-<section class="hero">
+<section class="hero" style={`--hero-image: url("${background}")`}>
   <div class="container grid">
     <div class="copy">
       <p class="eyebrow">{eyebrow}</p>
@@ -36,7 +37,13 @@ const after = title.slice(at + highlight.length);
 
 <style>
   .hero {
-    background: linear-gradient(135deg, var(--color-surface), var(--color-surface-subtle));
+    background:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--color-surface) 92%, transparent),
+        color-mix(in srgb, var(--color-surface-subtle) 78%, transparent)
+      ),
+      var(--hero-image) center 35% / cover no-repeat;
     padding-block: clamp(2rem, 5vw, 4.5rem);
   }
   .grid {

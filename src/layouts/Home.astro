@@ -38,6 +38,7 @@ const needs = hero.wizard.needs.map((need) => {
     title={hero.title}
     highlight={hero.highlight}
     text={hero.text}
+    background={assetPath(hero.background)}
     primaryCta={{ label: hero.primaryCta.label, href: localePath(locale, hero.primaryCta.slug) }}
     secondaryCta={{ label: hero.secondaryCta.label, href: localePath(locale, hero.secondaryCta.slug) }}
     badges={hero.badges}

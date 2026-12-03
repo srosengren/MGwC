@@ -62,6 +62,7 @@ function homeData(counts: { steps?: number; stats?: number } = {}) {
       title: "We are guides to care",
       highlight: "guides",
       text: "Text",
+      background: "images/stock/hero-consultation.jpg",
       wizard: wizardData(),
       primaryCta: cta,
       secondaryCta: cta,

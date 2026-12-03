@@ -8,6 +8,7 @@ home:
     title: "We're not doctors — we're your guides to the right care in China."
     highlight: "we're your guides"
     text: "Hospital appointments, specialist matching, medical visa letters, accommodation and transport — all arranged for you, in your language."
+    background: images/stock/hero-consultation.jpg
     wizard:
       title: Is this the right care for you?
       intro: Two quick questions, and we'll point you to the right place.

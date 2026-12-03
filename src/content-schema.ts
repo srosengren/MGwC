@@ -80,6 +80,7 @@ const hero = z
     title: z.string(),
     highlight: z.string(),
     text: z.string(),
+    background: z.string().min(1),
     wizard,
     primaryCta: cta,
     secondaryCta: cta,
