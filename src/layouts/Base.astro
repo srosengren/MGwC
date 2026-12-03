@@ -28,6 +28,7 @@ const absolute = (l: Locale) => new URL(localePath(l, slug), Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
     <title>{title} · {t(locale, "site.name")}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={absolute(locale)} />
@@ -43,7 +44,7 @@ const absolute = (l: Locale) => new URL(localePath(l, slug), Astro.site).href;
     }
   </head>
   <body data-layout={layoutName}>
-    <TopBar locale={locale} slug={slug} translations={translations} />
+    <TopBar locale={locale} />
     <Header locale={locale} slug={slug} translations={translations} />
     <main>
       <slot />
