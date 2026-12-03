@@ -10,6 +10,7 @@
   --color-background: #ffffff;
   --color-muted: #5B6B7B;
   --color-border: #D5E2EE;
+  --color-error: #B3261E;
 
   --shadow-card: 0 4px 18px rgba(20, 38, 58, 0.08);
   --shadow-photo: 0 14px 36px rgba(20, 38, 58, 0.18);

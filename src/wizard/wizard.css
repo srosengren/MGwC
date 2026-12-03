@@ -1,0 +1,198 @@
+.wz {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--color-background);
+  border-radius: calc(var(--radius-card) * 1.5);
+  box-shadow: var(--shadow-photo);
+  scroll-margin-top: 1rem;
+}
+.wz ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wz-eyebrow {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.wz-title {
+  margin-top: 0.4rem;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.wz-title:focus {
+  outline: none;
+}
+.wz-stage {
+  color: var(--color-primary);
+}
+.wz-intro,
+.wz-text {
+  margin-top: 0.75rem;
+  color: var(--color-muted);
+}
+.wz-label {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.wz-note,
+.wz-hint {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+.wz-mock {
+  margin-top: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  font-size: 0.85rem;
+}
+
+.wz-needs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 1.25rem !important;
+}
+.wz-stages {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1.25rem !important;
+}
+.wz-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.wz-card:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-subtle);
+}
+.wz-card--row {
+  font-weight: 600;
+}
+.wz-card-label {
+  font-weight: 700;
+}
+.wz-card-hint {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.wz-links {
+  display: grid;
+  gap: 0.35rem;
+  margin-block: 1.25rem !important;
+}
+.wz-links a {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.wz-button {
+  margin-top: 1.25rem;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-button);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-button);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.wz-linkbutton {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.wz-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.wz-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.wz-field {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.wz-field .wz-label {
+  margin-top: 0;
+}
+.wz-field input[type="text"],
+.wz-field input[type="email"],
+.wz-field select,
+.wz-field textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
+.wz-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+.wz-field [aria-invalid="true"],
+.wz-field[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+.wz-error {
+  color: var(--color-error);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.wz a:focus-visible,
+.wz button:focus-visible,
+.wz input:focus-visible,
+.wz select:focus-visible,
+.wz textarea:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 36rem) {
+  .wz-needs {
+    grid-template-columns: 1fr;
+  }
+  .wz-card-hint {
+    display: none;
+  }
+}

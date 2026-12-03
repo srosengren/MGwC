@@ -4,13 +4,12 @@ interface Props {
   title: string;
   highlight: string;
   text: string;
-  image: { src: string; alt: string };
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   badges: string[];
 }
 
-const { eyebrow, title, highlight, text, image, primaryCta, secondaryCta, badges } = Astro.props;
+const { eyebrow, title, highlight, text, primaryCta, secondaryCta, badges } = Astro.props;
 const at = title.indexOf(highlight);
 const before = title.slice(0, at);
 const after = title.slice(at + highlight.length);
@@ -31,7 +30,7 @@ const after = title.slice(at + highlight.length);
       </ul>
       <slot />
     </div>
-    <img class="photo" src={image.src} alt={image.alt} width="372" height="315" />
+    <div class="aside"><slot name="aside" /></div>
   </div>
 </section>
 
@@ -106,11 +105,8 @@ const after = title.slice(at + highlight.length);
     color: var(--color-accent);
     font-weight: 800;
   }
-  .photo {
-    width: 100%;
-    height: auto;
-    border-radius: 1.25rem;
-    box-shadow: var(--shadow-photo);
+  .aside {
+    min-width: 0;
   }
 
   @media (min-width: 900px) {

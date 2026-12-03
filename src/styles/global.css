@@ -106,3 +106,14 @@ img {
 .prose th {
   background: var(--color-surface);
 }
+
+.prose .wizard-entry {
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  font-weight: 700;
+}
+.prose .wizard-entry a {
+  color: var(--color-primary);
+}

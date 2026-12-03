@@ -1,5 +1,13 @@
 import { z } from "astro/zod";
 import { LAYOUT_NAMES } from "./layouts/names.ts";
+import {
+  CHANNEL_IDS,
+  FOR_WHOM_IDS,
+  LANGUAGE_IDS,
+  NEED_IDS,
+  RECORDS_IDS,
+  STAGE_IDS,
+} from "./wizard/flow.ts";
 
 const image = z.object({ src: z.string().min(1), alt: z.string().min(1) });
 const cta = z.object({ label: z.string(), slug: z.string() });
@@ -12,13 +20,67 @@ const resource = z.object({
   slug: z.string(),
 });
 
+function coversEach<const T extends readonly string[]>(ids: T) {
+  return [
+    (items: { id: string }[]) => new Set(items.map((i) => i.id)).size === ids.length,
+    { message: `must list each of: ${ids.join(", ")}` },
+  ] as const;
+}
+
+function choices<const T extends readonly [string, ...string[]]>(ids: T) {
+  return z.array(z.object({ id: z.enum(ids), label: z.string() })).refine(...coversEach(ids));
+}
+
+const wizard = z.object({
+  title: z.string(),
+  intro: z.string(),
+  progress: z.string(),
+  back: z.string(),
+  restart: z.string(),
+  needQuestion: z.string(),
+  needs: z
+    .array(z.object({ id: z.enum(NEED_IDS), label: z.string(), hint: z.string() }))
+    .refine(...coversEach(NEED_IDS)),
+  stageQuestion: z.string(),
+  stages: z
+    .array(z.object({ id: z.enum(STAGE_IDS), label: z.string(), next: z.string() }))
+    .refine(...coversEach(STAGE_IDS)),
+  urgent: z.object({ title: z.string(), text: z.string() }),
+  result: z.object({
+    title: z.string(),
+    nextLabel: z.string(),
+    treatmentLink: z.string(),
+    browseLink: z.string(),
+    storiesLink: z.string(),
+    faqLink: z.string(),
+    cta: z.string(),
+    ctaNote: z.string(),
+  }),
+  contact: z.object({
+    title: z.string(),
+    mockNote: z.string(),
+    required: z.string(),
+    forWhom: z.object({ label: z.string(), options: choices(FOR_WHOM_IDS) }),
+    name: z.string(),
+    channel: z.object({ label: z.string(), options: choices(CHANNEL_IDS) }),
+    handle: z.string(),
+    country: z.object({ label: z.string(), placeholder: z.string(), livesInChina: z.string() }),
+    language: z.object({ label: z.string(), options: choices(LANGUAGE_IDS) }),
+    records: z.object({ label: z.string(), options: choices(RECORDS_IDS) }),
+    notes: z.object({ label: z.string(), hint: z.string() }),
+    consent: z.string(),
+    submit: z.string(),
+  }),
+  done: z.object({ title: z.string(), text: z.string(), mockNote: z.string() }),
+});
+
 const hero = z
   .object({
     eyebrow: z.string(),
     title: z.string(),
     highlight: z.string(),
     text: z.string(),
-    image,
+    wizard,
     primaryCta: cta,
     secondaryCta: cta,
     badges: z.array(z.string()).length(3),
