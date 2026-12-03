@@ -8,9 +8,123 @@ home:
     title: "我们不是医生，我们是您在中国就医的向导。"
     highlight: "我们是您在中国就医的向导"
     text: "医院预约、专家匹配、医疗签证邀请函、住宿与交通——全部用您的语言为您安排妥当。"
-    image:
-      src: images/hero.jpg
-      alt: 身穿白大褂的医生在电脑屏幕前向面带微笑的患者讲解检查结果。
+    wizard:
+      title: 这里适合您吗？
+      intro: 两个简单的问题，我们会为您指引方向。
+      progress: "第 {n} 个问题，共 {total} 个"
+      back: 返回
+      restart: 重新开始
+      needQuestion: 您在寻找什么？
+      needs:
+        - id: diagnostics
+          label: 诊断检查
+          hint: 影像、检验与明确的结论
+        - id: health-check-ups
+          label: 健康体检
+          hint: 身体无恙时的全面检查
+        - id: surgery
+          label: 外科手术
+          hint: 择期手术
+        - id: cancer-care
+          label: 肿瘤诊疗
+          hint: 二次诊疗意见与治疗
+        - id: specialist-clinics
+          label: 专科门诊
+          hint: 眼科、口腔与儿童医疗
+        - id: traditional-chinese-medicine
+          label: 中医
+          hint: 针灸与中药
+        - id: clinical-trials
+          label: 临床试验
+          hint: 新药与新疗法
+        - id: not-sure
+          label: 还不确定
+          hint: 帮我找到合适的方向
+      stageQuestion: 您目前处于哪个阶段？
+      stages:
+        - id: exploring
+          label: 只是了解，没有症状
+          next: 了解有哪些选择，无需任何承诺。
+        - id: symptoms
+          label: 有症状，但尚未确诊
+          next: 我们帮助您找到合适的专家和所需的检查。
+        - id: second-opinion
+          label: 已确诊，想听听第二诊疗意见
+          next: 专家会审阅您的病历资料，告诉您在中国就医是否会有不同的选择。
+        - id: treatment
+          label: 已确诊，正在寻找治疗方案
+          next: 我们为您匹配医院和医生，并提供书面方案与费用预估，由您决定。
+        - id: reviewed
+          label: 已完成治疗，想做一次复核
+          next: 专家会审阅您的病历和检查结果，我们负责为您翻译。
+        - id: urgent
+          label: 情况紧急或属于急诊
+          next: ""
+      urgent:
+        title: 如属急诊，请立即拨打当地急救电话。
+        text: 我们协助安排的是计划内就医，并非急救服务。遇到紧急医疗问题，请联系急救服务或前往最近的医院。待您安全之后，我们很乐意为您提供帮助。
+      result:
+        title: 以下是为您整理的信息
+        nextLabel: 接下来通常会怎样
+        treatmentLink: 了解这项治疗 →
+        browseLink: 浏览全部治疗项目 →
+        storiesLink: 阅读患者故事 →
+        faqLink: 阅读常见问题 →
+        cta: 获取个性化方案
+        ctaNote: 我们会在 24 小时内回复。
+      contact:
+        title: 请简单介绍一下您的情况
+        mockNote: "演示版本：您在此填写的内容不会被发送到任何地方。"
+        required: 必填
+        forWhom:
+          label: 这是为谁咨询？
+          options:
+            - id: me
+              label: 我自己
+            - id: family
+              label: 家人
+        name: 您的姓名
+        channel:
+          label: 我们如何联系您？
+          options:
+            - id: whatsapp
+              label: WhatsApp
+            - id: wechat
+              label: 微信
+            - id: email
+              label: 电子邮件
+        handle: 您的 WhatsApp 号码、微信号或电子邮箱
+        country:
+          label: 您来自哪个国家？
+          placeholder: 请选择国家
+          livesInChina: 我目前住在中国
+        language:
+          label: 您偏好的语言
+          options:
+            - id: en
+              label: English
+            - id: zh
+              label: 中文
+            - id: other
+              label: 其他语言（请在备注中说明）
+        records:
+          label: 您有病历资料吗？
+          options:
+            - id: "yes"
+              label: 有
+            - id: "no"
+              label: 没有
+            - id: unsure
+              label: 不确定
+        notes:
+          label: 还有什么需要我们了解的吗？（选填）
+          hint: 请不要填写护照或身份证号码。
+        consent: 我同意 MedgatewayChina 就此咨询与我联系。
+        submit: 提交我的咨询
+      done:
+        title: 谢谢，我们已收到您的咨询。
+        text: 我们会在 24 小时内通过{channel}回复您。
+        mockNote: "演示版本：没有发送任何内容，所填信息仅写入了浏览器控制台。"
     primaryCta:
       label: 免费评估
       slug: index

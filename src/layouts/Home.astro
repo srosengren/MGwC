@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import CtaBanner from "../components/CtaBanner.astro";
 import Hero from "../components/Hero.astro";
 import IntroSplit from "../components/IntroSplit.astro";
@@ -7,6 +8,7 @@ import StatsBand from "../components/StatsBand.astro";
 import StepsRow from "../components/StepsRow.astro";
 import type { PageData } from "../content-schema.ts";
 import { assetPath, localePath, type Locale } from "../i18n/locales.ts";
+import Wizard from "../wizard/Wizard.tsx";
 import Base from "./Base.astro";
 
 interface Props {
@@ -20,6 +22,14 @@ interface Props {
 const { locale, slug, title, description, data } = Astro.props;
 const home = data.home!;
 const { hero } = home;
+
+const pages = await getCollection("pages");
+const descriptionOf = (slug: string) =>
+  pages.find((page) => page.id === `${locale}/${slug}`)?.data.description ?? "";
+const needs = hero.wizard.needs.map((need) => {
+  const slug = need.id === "not-sure" ? "treatments" : `treatments/${need.id}`;
+  return { ...need, href: localePath(locale, slug), summary: descriptionOf(slug) };
+});
 ---
 
 <Base locale={locale} slug={slug} title={title} description={description} layoutName="home">
@@ -28,11 +38,19 @@ const { hero } = home;
     title={hero.title}
     highlight={hero.highlight}
     text={hero.text}
-    image={{ src: assetPath(hero.image.src), alt: hero.image.alt }}
     primaryCta={{ label: hero.primaryCta.label, href: localePath(locale, hero.primaryCta.slug) }}
     secondaryCta={{ label: hero.secondaryCta.label, href: localePath(locale, hero.secondaryCta.slug) }}
     badges={hero.badges}
-  />
+  >
+    <Wizard
+      slot="aside"
+      client:load
+      locale={locale}
+      copy={hero.wizard}
+      needs={needs}
+      links={{ stories: localePath(locale, "stories"), faq: localePath(locale, "faq") }}
+    />
+  </Hero>
   <StepsRow title={home.steps.title} items={home.steps.items} />
   <ResourceColumns
     title={home.resources.title}

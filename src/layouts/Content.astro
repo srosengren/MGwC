@@ -1,7 +1,8 @@
 ---
 import Base from "./Base.astro";
 import type { PageData } from "../content-schema.ts";
-import type { Locale } from "../i18n/locales.ts";
+import { localePath, type Locale } from "../i18n/locales.ts";
+import { t } from "../i18n/strings.ts";
 
 interface Props {
   locale: Locale;
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { locale, slug, title, description } = Astro.props;
+const need = slug.startsWith("treatments/") ? slug.slice("treatments/".length) : undefined;
 ---
 
 <Base locale={locale} slug={slug} title={title} description={description} layoutName="content">
@@ -20,6 +22,13 @@ const { locale, slug, title, description } = Astro.props;
       <h1>{title}</h1>
       <p class="lead">{description}</p>
       <slot />
+      {
+        need && (
+          <p class="wizard-entry">
+            <a href={`${localePath(locale, "index")}?need=${need}#wizard`}>{t(locale, "wizard.entry")}</a>
+          </p>
+        )
+      }
     </article>
   </div>
 </Base>

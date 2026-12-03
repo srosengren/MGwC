@@ -18,11 +18,10 @@ test("home pages are localized with canonical and alternates", () => {
   for (const html of [en, zh]) assert.doesNotMatch(html, /href="[^"]*\/index\/[^"]*"/);
 });
 
-test("hero has the slogan and a base-aware image", () => {
+test("hero has the slogan", () => {
   const h1 = en.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "";
   assert.ok(h1.includes("We're not doctors"), h1);
   assert.ok(h1.includes("we're your guides"), h1);
-  assert.ok(en.includes('src="/MGwC/images/hero.jpg"'));
 });
 
 test("every img has non-empty alt and an existing file", () => {
@@ -39,9 +38,11 @@ test("every img has non-empty alt and an existing file", () => {
   }
 });
 
-test("home ships no client JavaScript", () => {
-  assert.doesNotMatch(en, /<script/);
-  assert.doesNotMatch(zh, /<script/);
+test("the wizard is the only interactive island on the home page", () => {
+  for (const html of [en, zh]) {
+    assert.equal((html.match(/<astro-island\b/g) ?? []).length, 1);
+    assert.match(html, /<astro-island[^>]*component-url="[^"]*Wizard/);
+  }
 });
 
 test("intro renders heading, team image and pills", () => {

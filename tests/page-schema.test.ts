@@ -1,12 +1,56 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { pageSchema } from "../src/content-schema.ts";
+import { CHANNEL_IDS, FOR_WHOM_IDS, LANGUAGE_IDS, NEED_IDS, RECORDS_IDS, STAGE_IDS } from "../src/wizard/flow.ts";
 
 const image = { src: "images/hero.jpg", alt: "A photo" };
 const cta = { label: "Go", slug: "index" };
 
 function items<T>(n: number, make: (i: number) => T): T[] {
   return Array.from({ length: n }, (_, i) => make(i));
+}
+
+const choice = (id: string) => ({ id, label: id });
+
+function wizardData() {
+  return {
+    title: "T",
+    intro: "I",
+    progress: "{n}/{total}",
+    back: "Back",
+    restart: "Restart",
+    needQuestion: "Q",
+    needs: NEED_IDS.map((id) => ({ ...choice(id), hint: "h" })),
+    stageQuestion: "Q",
+    stages: STAGE_IDS.map((id) => ({ ...choice(id), next: "n" })),
+    urgent: { title: "T", text: "t" },
+    result: {
+      title: "T",
+      nextLabel: "N",
+      treatmentLink: "L",
+      browseLink: "L",
+      storiesLink: "L",
+      faqLink: "L",
+      cta: "C",
+      ctaNote: "n",
+    },
+    contact: {
+      title: "T",
+      mockNote: "m",
+      required: "r",
+      forWhom: { label: "L", options: FOR_WHOM_IDS.map(choice) },
+      name: "N",
+      channel: { label: "L", options: CHANNEL_IDS.map(choice) },
+      handle: "H",
+      country: { label: "L", placeholder: "P", livesInChina: "C" },
+      language: { label: "L", options: LANGUAGE_IDS.map(choice) },
+      records: { label: "L", options: RECORDS_IDS.map(choice) },
+      notes: { label: "L", hint: "h" },
+      consent: "C",
+      submit: "S",
+    },
+    done: { title: "T", text: "t", mockNote: "m" },
+  };
 }
 
 function homeData(counts: { steps?: number; stats?: number } = {}) {
@@ -18,7 +62,7 @@ function homeData(counts: { steps?: number; stats?: number } = {}) {
       title: "We are guides to care",
       highlight: "guides",
       text: "Text",
-      image,
+      wizard: wizardData(),
       primaryCta: cta,
       secondaryCta: cta,
       badges: ["a", "b", "c"],
@@ -110,7 +154,7 @@ test("hero highlight must occur in the title", () => {
 
 test("image alt is required and non-empty", () => {
   const empty = homeData();
-  empty.hero.image.alt = "";
+  empty.intro.image.alt = "";
   assert.ok(!ok(page("home", empty)));
   const missing = homeData() as any;
   delete missing.intro.image.alt;
@@ -129,4 +173,24 @@ test('layout "stories" requires a stories block with a quote or Q&A per story', 
   assert.ok(ok({ title: "T", description: "d", layout: "stories", ...block([{ ...item, quote: undefined, qa: [{ question: "q", answer: "a" }] }]) }));
   assert.ok(!ok({ title: "T", description: "d", layout: "stories", ...block([{ tag: "t", title: "T" }]) }));
   assert.ok(!ok({ title: "T", description: "d", layout: "stories", ...block([{ ...item, image: { src: "x.jpg", alt: "" } }]) }));
+});
+
+test("the wizard must list every need, stage and choice id exactly once", () => {
+  const data = homeData();
+  data.hero.wizard.needs.pop();
+  assert.ok(!ok(page("home", data)));
+
+  const stages = homeData();
+  stages.hero.wizard.stages[1] = stages.hero.wizard.stages[0];
+  assert.ok(!ok(page("home", stages)));
+
+  const channel = homeData();
+  channel.hero.wizard.contact.channel.options.pop();
+  assert.ok(!ok(page("home", channel)));
+});
+
+test("the wizard rejects an unknown need id", () => {
+  const data = homeData();
+  data.hero.wizard.needs[0].id = "nope" as (typeof NEED_IDS)[number];
+  assert.ok(!ok(page("home", data)));
 });
